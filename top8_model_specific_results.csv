@@ -1,0 +1,5 @@
+Model,Ranking Used,Number of Features,Accuracy
+Random Forest,RF ranking,8,97.7725363169583
+Decision Tree,DT ranking,8,99.78994865411545
+Logistic Regression,Logistic ranking,8,88.88814235398956
+Linear SVM,SVM ranking,8,87.22258370227874
