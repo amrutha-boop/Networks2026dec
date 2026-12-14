@@ -1,0 +1,9 @@
+TASK 7 — OFFLINE FIREWALL EVALUATION
+=============================================
+Total vectors: 5000
+Benign responses: 4244
+Malicious responses: 756
+Experimental ESR: 84.88%
+Minimum observed delta: 0.00000812
+
+This is an offline evaluation of fixed vectors. The minimum delta is an observed value, not a globally optimized minimum.
