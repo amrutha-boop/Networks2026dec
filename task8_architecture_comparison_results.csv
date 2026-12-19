@@ -1,0 +1,5 @@
+Model,Clone_Fidelity_%,Clone_Side_Evasion_%,Transfer_ESR_%
+MLP,91.60000000000001,100.0,13.8
+RandomForest,98.8,46.2,51.298701298701296
+GradientBoosting_XGBoost,98.9,51.6,66.27906976744185
+SVM_RBF,83.6,100.0,3.8
