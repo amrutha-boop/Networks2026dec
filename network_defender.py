@@ -28,7 +28,7 @@ columns_needed = features + ["Label"]
 # 2. Load all CSV files
 # --------------------------------------------------
 
-files = glob.glob("MachineLearningCSV/*.csv")
+files = sorted(glob.glob("MachineLearningCSV/*.csv"))
 
 dataframes = []
 
