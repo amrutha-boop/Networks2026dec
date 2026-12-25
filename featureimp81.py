@@ -22,9 +22,9 @@ RANDOM_STATE = 42
 
 print("Searching for CSV files...")
 
-files = glob.glob(
+files = sorted(glob.glob(
     os.path.join("MachineLearningCSV", "*.csv")
-)
+))
 
 if len(files) == 0:
     print("\nERROR: No CSV files found.")

@@ -23,9 +23,9 @@ RANDOM_STATE = 42
 # LOAD DATA
 # ============================================================
 
-files = glob.glob(
+files = sorted(glob.glob(
     os.path.join(DATA_FOLDER, "*.csv")
-)
+))
 
 header = pd.read_csv(
     files[0],

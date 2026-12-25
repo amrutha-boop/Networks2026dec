@@ -17,7 +17,7 @@ from sklearn.metrics import accuracy_score
 # 1. LOAD DATASET
 # ============================================================
 
-files = glob.glob("MachineLearningCSV/*.csv")
+files = sorted(glob.glob("MachineLearningCSV/*.csv"))
 
 if not files:
     print("No CSV files found!")

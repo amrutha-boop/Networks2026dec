@@ -81,7 +81,7 @@ print("============================================================")
 
 print("\n[1] Loading CIC-IDS2017 dataset...")
 
-files = glob.glob("MachineLearningCSV/*.csv")
+files = sorted(glob.glob("MachineLearningCSV/*.csv"))
 
 if not files:
     raise FileNotFoundError(

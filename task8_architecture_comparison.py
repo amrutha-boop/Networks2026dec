@@ -62,7 +62,7 @@ features = [
 
 print("[1] Loading CIC-IDS2017 dataset...")
 
-files = glob.glob("MachineLearningCSV/*.csv")
+files = sorted(glob.glob("MachineLearningCSV/*.csv"))
 columns_needed = features + ["Label"]
 dataframes = []
 

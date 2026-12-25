@@ -1,0 +1,16 @@
+changed
+
+-dt_feature_selection
+-featureimp81
+-logistic_feaure_selction
+-network defender------------99.59% accuracy
+-network defender2
+-network defender7
+-rf featureselection
+-task20seeds
+-task5_20seeds_SAVEMODELS
+-task8architetcture
+-test_feature_subsets
+-topside byside8
+
+be creful input ot thers are also chanegd

@@ -1,0 +1,3521 @@
+PS C:\Users\amrut\Tasks\corrected_exp> python3 network_defender.py
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+
+Total rows: 2830743
+Total columns loaded: 9
+
+Labels:
+Normal: 2271320
+Malicious: 556556
+
+Training data: 2262300
+Testing data: 565576
+
+==============================
+ NETWORK DEFENDER RESULTS
+==============================
+
+Accuracy: 99.59%
+
+Our network defender model is 99.59% accurate at distinguishing normal and malicious network traffic.
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      NORMAL       1.00      1.00      1.00    454265
+   MALICIOUS       0.99      0.99      0.99    111311
+
+    accuracy                           1.00    565576
+   macro avg       0.99      0.99      0.99    565576
+weighted avg       1.00      1.00      1.00    565576
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 network_defender2.py
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+
+Attack types in dataset:
+Label
+BENIGN                        2271320
+DoS Hulk                       230124
+PortScan                       158804
+DDoS                           128025
+DoS GoldenEye                   10293
+FTP-Patator                      7935
+SSH-Patator                      5897
+DoS slowloris                    5796
+DoS Slowhttptest                 5499
+Bot                              1956
+Web Attack   Brute Force         1507
+Web Attack   XSS                  652
+Infiltration                       36
+Web Attack   Sql Injection         21
+Heartbleed                         11
+Name: count, dtype: int64
+
+Training Network Defender...
+
+========== NETWORK DEFENDER ==========
+Accuracy: 99.59%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      NORMAL       1.00      1.00      1.00    454265
+   MALICIOUS       0.99      0.99      0.99    111311
+
+    accuracy                           1.00    565576
+   macro avg       0.99      0.99      0.99    565576
+weighted avg       1.00      1.00      1.00    565576
+
+
+========== FEATURE IMPORTANCE ==========
+                    Feature  Importance
+Total Length of Bwd Packets    0.233223
+           Destination Port    0.183474
+Total Length of Fwd Packets    0.178168
+             Flow Packets/s    0.101400
+              Flow Duration    0.088090
+          Total Fwd Packets    0.074856
+               Flow Bytes/s    0.073597
+     Total Backward Packets    0.067192
+
+========== TASK 2 ==========
+Attacker requests: 5000
+
+Firewall responses:
+Firewall_Response
+0    4244
+1     756
+Name: count, dtype: int64
+
+Saved file: attacker_scouted_data.csv
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 clone model.py
+C:\Users\amrut\AppData\Local\Microsoft\WindowsApps\python3.exe: can't open file 'C:\\Users\\amrut\\Tasks\\corrected_exp\\clone': [Errno 2] No such file or directory
+PS C:\Users\amrut\Tasks\corrected_exp> python3 clone_model.py
+Dataset shape: (5000, 9)
+
+Columns:
+['Destination Port', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s', 'Firewall_Response']
+
+Number of samples: 5000
+Number of features: 8
+
+Training samples: 4000
+Test samples: 1000
+
+Clone model:
+CloneMLP(
+  (network): Sequential(
+    (0): Linear(in_features=8, out_features=32, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=32, out_features=16, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=16, out_features=1, bias=True)
+  )
+)
+
+Training Clone model...
+Epoch [10/100], Loss: 0.3156
+Epoch [20/100], Loss: 0.2617
+Epoch [30/100], Loss: 0.2364
+Epoch [40/100], Loss: 0.2271
+Epoch [50/100], Loss: 0.2177
+Epoch [60/100], Loss: 0.2124
+Epoch [70/100], Loss: 0.2078
+Epoch [80/100], Loss: 0.2036
+Epoch [90/100], Loss: 0.1979
+Epoch [100/100], Loss: 0.1938
+
+========================================
+        CLONE MODEL RESULTS
+========================================
+Total unseen test samples : 1000
+Victim-Clone agreements   : 887
+Disagreements             : 113
+Fidelity                  : 88.70%
+========================================
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 clone_modelwithjacobian.py
+Dataset shape: (5000, 9)
+Number of samples: 5000
+Number of features: 8
+
+Training samples: 4000
+Test samples: 1000
+
+========================================
+TRAINING BASELINE CLONE
+========================================
+
+Baseline Fidelity: 89.90%
+Baseline agreements: 899/1000
+
+========================================
+CALCULATING CLONE JACOBIAN
+========================================
+Jacobian magnitude range: 8.77736 to 170.46597
+
+Top 10 Jacobian/boundary samples:
+1. Index=539, Probability=0.4982, BoundaryDistance=0.0018, Jacobian=130.407562, Importance=0.8175
+2. Index=607, Probability=0.5020, BoundaryDistance=0.0020, Jacobian=125.818893, Importance=0.7940
+3. Index=1336, Probability=0.4964, BoundaryDistance=0.0036, Jacobian=127.720993, Importance=0.7504
+4. Index=3152, Probability=0.5014, BoundaryDistance=0.0014, Jacobian=95.165848, Importance=0.7234
+5. Index=2229, Probability=0.4934, BoundaryDistance=0.0066, Jacobian=136.884964, Importance=0.7078
+6. Index=3221, Probability=0.4954, BoundaryDistance=0.0046, Jacobian=103.015488, Importance=0.6466
+7. Index=1232, Probability=0.4996, BoundaryDistance=0.0004, Jacobian=53.951817, Importance=0.6397
+8. Index=1956, Probability=0.4941, BoundaryDistance=0.0059, Jacobian=95.928162, Importance=0.5959
+9. Index=3822, Probability=0.4987, BoundaryDistance=0.0013, Jacobian=50.830666, Importance=0.5902
+10. Index=2860, Probability=0.4980, BoundaryDistance=0.0020, Jacobian=55.601196, Importance=0.5768
+
+========================================
+TRAINING JACOBIAN-GUIDED CLONE
+========================================
+
+========================================
+           FINAL RESULTS
+========================================
+Unseen test samples : 1000
+Baseline agreements : 899
+Baseline fidelity   : 89.90%
+----------------------------------------
+Improved agreements : 892
+Improved fidelity   : 89.20%
+----------------------------------------
+Improvement        : -0.70 percentage points
+
+
+clone_modelwithjacobian calculate with equal probability 0.5 0.5 for boundary and jacobian
+
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 jacobian_boundarybest_weight.py
+
+Loading dataset...
+Original dataset shape: (5000, 9)
+Using exactly: 5000 samples
+
+Class distribution:
+0.0    4244
+1.0     756
+Name: count, dtype: int64
+
+Data split:
+Training samples: 4000
+Test samples:     1000
+
+Training class distribution:
+0.0    3395
+1.0     605
+Name: count, dtype: int64
+
+Test class distribution:
+0.0    849
+1.0    151
+Name: count, dtype: int64
+
+
+======================================================================
+                 SEED 42
+======================================================================
+
+Training baseline model...
+Baseline fidelity: 89.70%
+
+Calculating Jacobian importance...
+Jacobian importance calculated.
+Calculating boundary importance...
+Boundary importance calculated.
+
+Seed 42 | Jacobian = 0.0 | Boundary = 1.0
+Fidelity: 91.50% | Improvement: +1.80%
+
+Seed 42 | Jacobian = 0.1 | Boundary = 0.9
+Fidelity: 91.50% | Improvement: +1.80%
+
+Seed 42 | Jacobian = 0.2 | Boundary = 0.8
+Fidelity: 91.10% | Improvement: +1.40%
+
+Seed 42 | Jacobian = 0.3 | Boundary = 0.7
+Fidelity: 91.50% | Improvement: +1.80%
+
+Seed 42 | Jacobian = 0.4 | Boundary = 0.6
+Fidelity: 91.10% | Improvement: +1.40%
+
+Seed 42 | Jacobian = 0.5 | Boundary = 0.5
+Fidelity: 91.00% | Improvement: +1.30%
+
+Seed 42 | Jacobian = 0.6 | Boundary = 0.4
+Fidelity: 90.90% | Improvement: +1.20%
+
+Seed 42 | Jacobian = 0.7 | Boundary = 0.3
+Fidelity: 90.90% | Improvement: +1.20%
+
+Seed 42 | Jacobian = 0.8 | Boundary = 0.2
+Fidelity: 89.50% | Improvement: -0.20%
+
+Seed 42 | Jacobian = 0.9 | Boundary = 0.1
+Fidelity: 91.50% | Improvement: +1.80%
+
+Seed 42 | Jacobian = 1.0 | Boundary = 0.0
+Fidelity: 90.80% | Improvement: +1.10%
+
+
+======================================================================
+                 SEED 123
+======================================================================
+
+Training baseline model...
+Baseline fidelity: 89.60%
+
+Calculating Jacobian importance...
+Jacobian importance calculated.
+Calculating boundary importance...
+Boundary importance calculated.
+
+Seed 123 | Jacobian = 0.0 | Boundary = 1.0
+Fidelity: 91.40% | Improvement: +1.80%
+
+Seed 123 | Jacobian = 0.1 | Boundary = 0.9
+Fidelity: 91.50% | Improvement: +1.90%
+
+Seed 123 | Jacobian = 0.2 | Boundary = 0.8
+Fidelity: 91.40% | Improvement: +1.80%
+
+Seed 123 | Jacobian = 0.3 | Boundary = 0.7
+Fidelity: 91.50% | Improvement: +1.90%
+
+Seed 123 | Jacobian = 0.4 | Boundary = 0.6
+Fidelity: 91.70% | Improvement: +2.10%
+
+Seed 123 | Jacobian = 0.5 | Boundary = 0.5
+Fidelity: 91.80% | Improvement: +2.20%
+
+Seed 123 | Jacobian = 0.6 | Boundary = 0.4
+Fidelity: 90.70% | Improvement: +1.10%
+
+Seed 123 | Jacobian = 0.7 | Boundary = 0.3
+Fidelity: 91.80% | Improvement: +2.20%
+
+Seed 123 | Jacobian = 0.8 | Boundary = 0.2
+Fidelity: 90.50% | Improvement: +0.90%
+
+Seed 123 | Jacobian = 0.9 | Boundary = 0.1
+Fidelity: 90.90% | Improvement: +1.30%
+
+Seed 123 | Jacobian = 1.0 | Boundary = 0.0
+Fidelity: 90.20% | Improvement: +0.60%
+
+
+======================================================================
+                 SEED 456
+======================================================================
+
+Training baseline model...
+Baseline fidelity: 90.60%
+
+Calculating Jacobian importance...
+Jacobian importance calculated.
+Calculating boundary importance...
+Boundary importance calculated.
+
+Seed 456 | Jacobian = 0.0 | Boundary = 1.0
+Fidelity: 89.90% | Improvement: -0.70%
+
+Seed 456 | Jacobian = 0.1 | Boundary = 0.9
+Fidelity: 91.70% | Improvement: +1.10%
+
+Seed 456 | Jacobian = 0.2 | Boundary = 0.8
+Fidelity: 91.10% | Improvement: +0.50%
+
+Seed 456 | Jacobian = 0.3 | Boundary = 0.7
+Fidelity: 90.10% | Improvement: -0.50%
+
+Seed 456 | Jacobian = 0.4 | Boundary = 0.6
+Fidelity: 90.00% | Improvement: -0.60%
+
+Seed 456 | Jacobian = 0.5 | Boundary = 0.5
+Fidelity: 90.70% | Improvement: +0.10%
+
+Seed 456 | Jacobian = 0.6 | Boundary = 0.4
+Fidelity: 91.70% | Improvement: +1.10%
+
+Seed 456 | Jacobian = 0.7 | Boundary = 0.3
+Fidelity: 90.10% | Improvement: -0.50%
+
+Seed 456 | Jacobian = 0.8 | Boundary = 0.2
+Fidelity: 91.20% | Improvement: +0.60%
+
+Seed 456 | Jacobian = 0.9 | Boundary = 0.1
+Fidelity: 91.20% | Improvement: +0.60%
+
+Seed 456 | Jacobian = 1.0 | Boundary = 0.0
+Fidelity: 90.80% | Improvement: +0.20%
+
+
+======================================================================
+                 SEED 789
+======================================================================
+
+Training baseline model...
+Baseline fidelity: 91.20%
+
+Calculating Jacobian importance...
+Jacobian importance calculated.
+Calculating boundary importance...
+Boundary importance calculated.
+
+Seed 789 | Jacobian = 0.0 | Boundary = 1.0
+Fidelity: 91.60% | Improvement: +0.40%
+
+Seed 789 | Jacobian = 0.1 | Boundary = 0.9
+Fidelity: 90.70% | Improvement: -0.50%
+
+Seed 789 | Jacobian = 0.2 | Boundary = 0.8
+Fidelity: 90.90% | Improvement: -0.30%
+
+Seed 789 | Jacobian = 0.3 | Boundary = 0.7
+Fidelity: 90.70% | Improvement: -0.50%
+
+Seed 789 | Jacobian = 0.4 | Boundary = 0.6
+Fidelity: 90.70% | Improvement: -0.50%
+
+Seed 789 | Jacobian = 0.5 | Boundary = 0.5
+Fidelity: 90.70% | Improvement: -0.50%
+
+Seed 789 | Jacobian = 0.6 | Boundary = 0.4
+Fidelity: 90.40% | Improvement: -0.80%
+
+Seed 789 | Jacobian = 0.7 | Boundary = 0.3
+Fidelity: 90.90% | Improvement: -0.30%
+
+Seed 789 | Jacobian = 0.8 | Boundary = 0.2
+Fidelity: 91.00% | Improvement: -0.20%
+
+Seed 789 | Jacobian = 0.9 | Boundary = 0.1
+Fidelity: 91.00% | Improvement: -0.20%
+
+Seed 789 | Jacobian = 1.0 | Boundary = 0.0
+Fidelity: 90.70% | Improvement: -0.50%
+
+
+======================================================================
+                 SEED 1000
+======================================================================
+
+Training baseline model...
+Baseline fidelity: 91.10%
+
+Calculating Jacobian importance...
+Jacobian importance calculated.
+Calculating boundary importance...
+Boundary importance calculated.
+
+Seed 1000 | Jacobian = 0.0 | Boundary = 1.0
+Fidelity: 90.20% | Improvement: -0.90%
+
+Seed 1000 | Jacobian = 0.1 | Boundary = 0.9
+Fidelity: 92.60% | Improvement: +1.50%
+
+Seed 1000 | Jacobian = 0.2 | Boundary = 0.8
+Fidelity: 90.90% | Improvement: -0.20%
+
+Seed 1000 | Jacobian = 0.3 | Boundary = 0.7
+Fidelity: 90.50% | Improvement: -0.60%
+
+Seed 1000 | Jacobian = 0.4 | Boundary = 0.6
+Fidelity: 88.50% | Improvement: -2.60%
+
+Seed 1000 | Jacobian = 0.5 | Boundary = 0.5
+Fidelity: 89.70% | Improvement: -1.40%
+
+Seed 1000 | Jacobian = 0.6 | Boundary = 0.4
+Fidelity: 89.30% | Improvement: -1.80%
+
+Seed 1000 | Jacobian = 0.7 | Boundary = 0.3
+Fidelity: 89.50% | Improvement: -1.60%
+
+Seed 1000 | Jacobian = 0.8 | Boundary = 0.2
+Fidelity: 89.90% | Improvement: -1.20%
+
+Seed 1000 | Jacobian = 0.9 | Boundary = 0.1
+Fidelity: 90.70% | Improvement: -0.40%
+
+Seed 1000 | Jacobian = 1.0 | Boundary = 0.0
+Fidelity: 90.80% | Improvement: -0.30%
+
+
+======================================================================
+RAW RESULTS SAVED
+======================================================================
+weight_search_5seeds_raw_results.csv
+
+
+======================================================================
+BASELINE RESULTS ACROSS 5 SEEDS
+======================================================================
+Mean baseline fidelity : 90.44%
+Std deviation          : 0.76
+95% CI                 : [89.50%, 91.38%]
+
+
+==========================================================================================
+ALL WEIGHT COMBINATIONS
+==========================================================================================
+ Jacobian_Weight  Boundary_Weight  N_Seeds  Mean_Fidelity  Std_Fidelity  CI95_Lower  CI95_Upper  Mean_Improvement  Min_Fidelity  Max_Fidelity
+           0.100            0.900        5         91.600         0.678      90.758      92.442             1.160        90.700        92.600
+           0.200            0.800        5         91.080         0.205      90.826      91.334             0.640        90.900        91.400
+           0.900            0.100        5         91.060         0.305      90.681      91.439             0.620        90.700        91.500
+           0.000            1.000        5         90.920         0.804      89.921      91.919             0.480        89.900        91.600
+           0.300            0.700        5         90.860         0.623      90.087      91.633             0.420        90.100        91.500
+           0.500            0.500        5         90.780         0.753      89.845      91.715             0.340        89.700        91.800
+           1.000            0.000        5         90.660         0.261      90.336      90.984             0.220        90.200        90.800
+           0.700            0.300        5         90.640         0.876      89.552      91.728             0.200        89.500        91.800
+           0.600            0.400        5         90.600         0.872      89.518      91.682             0.160        89.300        91.700
+           0.800            0.200        5         90.420         0.719      89.527      91.313            -0.020        89.500        91.200
+           0.400            0.600        5         90.400         1.229      88.874      91.926            -0.040        88.500        91.700
+
+
+==========================================================================================
+                 BEST WEIGHT
+==========================================================================================
+
+Best Jacobian weight : 0.1
+Best Boundary weight : 0.9
+Mean fidelity        : 91.60%
+95% CI              : [90.76%, 92.44%]
+Mean improvement     : +1.16%
+Minimum fidelity     : 90.70%
+Maximum fidelity     : 92.60%
+
+
+==========================================================================================
+FILES CREATED
+==========================================================================================
+
+1. weight_search_5seeds_raw_results.csv
+   Contains every seed × weight combination.
+
+2. weight_search_5seeds_summary.csv
+   Contains mean fidelity, standard deviation,
+   95% confidence interval, min/max fidelity,
+   and mean improvement for every weight.
+
+Experiment complete.
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\network_defender_pkl.py
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+
+Total rows: 2830743
+Total columns loaded: 9
+
+Labels:
+Normal: 2271320
+Malicious: 556556
+
+Training data: 2262300
+Testing data: 565576
+
+Training Network Firewall...
+
+==============================
+ NETWORK DEFENDER RESULTS
+==============================
+
+Accuracy: 99.59%
+
+Our network defender model is 99.59% accurate at distinguishing normal and malicious network traffic.
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      NORMAL       1.00      1.00      1.00    454265
+   MALICIOUS       0.99      0.99      0.99    111311
+
+    accuracy                           1.00    565576
+   macro avg       0.99      0.99      0.99    565576
+weighted avg       1.00      1.00      1.00    565576
+
+
+Teacher model saved as: network_firewall.pkl
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\add_teacher_probabilities.py
+Teacher model loaded.
+
+Attacker dataset shape: (5000, 9)
+
+Teacher probability/label agreement: 99.90%
+
+Saved: attacker_scouted_data_with_probabilities.csv
+
+First 5 teacher probabilities:
+   Firewall_Response  Teacher_Benign_Prob  Teacher_Malicious_Prob
+0                  0             1.000000                0.000000
+1                  0             1.000000                0.000000
+2                  0             1.000000                0.000000
+3                  0             1.000000                0.000000
+4                  1             0.006735                0.993265
+
+.\clone_model_jacobian_boundary_kl.py
+Dataset shape: (5000, 11)
+Number of samples: 5000
+Number of features: 8
+
+Training samples: 4000
+Test samples: 1000
+
+========================================
+TRAINING BASELINE CLONE
+========================================
+
+Baseline Fidelity: 90.40%
+Baseline agreements: 904/1000
+
+========================================
+CALCULATING CLONE JACOBIAN
+========================================
+Jacobian magnitude range: 7.5156717 to 182.99739
+
+KL divergence range: 0.0 to 5.4074864
+
+Top 10 Jacobian/Boundary/KL samples:
+1. Index=3191, TeacherProb=0.1200, CloneProb=0.4993, BoundaryDistance=0.0007, Jacobian=153.813828, KL=0.325090, Importance=0.6440
+2. Index=2119, TeacherProb=0.0000, CloneProb=0.5017, BoundaryDistance=0.0017, Jacobian=141.377396, KL=0.696553, Importance=0.6124
+3. Index=3795, TeacherProb=0.0000, CloneProb=0.4969, BoundaryDistance=0.0031, Jacobian=153.813828, KL=0.686945, Importance=0.6113
+4. Index=866, TeacherProb=0.0500, CloneProb=0.5014, BoundaryDistance=0.0014, Jacobian=141.377396, KL=0.497149, Importance=0.6085
+5. Index=2337, TeacherProb=0.0000, CloneProb=0.5023, BoundaryDistance=0.0023, Jacobian=141.377396, KL=0.697696, Importance=0.6000
+6. Index=2702, TeacherProb=0.8900, CloneProb=0.5043, BoundaryDistance=0.0043, Jacobian=164.651871, KL=0.339929, Importance=0.5965
+7. Index=872, TeacherProb=0.0200, CloneProb=0.5063, BoundaryDistance=0.0063, Jacobian=164.651871, KL=0.607228, Importance=0.5850
+8. Index=2162, TeacherProb=0.4563, CloneProb=0.4972, BoundaryDistance=0.0028, Jacobian=148.784714, KL=0.003355, Importance=0.5674
+9. Index=686, TeacherProb=0.0400, CloneProb=0.5051, BoundaryDistance=0.0051, Jacobian=146.984711, KL=0.534706, Importance=0.5552
+10. Index=134, TeacherProb=1.0000, CloneProb=0.0382, BoundaryDistance=0.4618, Jacobian=168.455673, KL=3.264914, Importance=0.5546
+
+Saved: query_importance_analysis.csv
+
+========================================
+TRAINING JACOBIAN + BOUNDARY + KL CLONE
+========================================
+
+========================================
+             FINAL RESULTS
+========================================
+
+Unseen test samples : 1000
+Baseline agreements : 904
+Baseline fidelity   : 90.40%
+----------------------------------------
+Improved agreements : 894
+Improved fidelity   : 89.40%
+----------------------------------------
+Improvement         : -1.00 percentage points
+----------------------------------------
+Weights used:
+Jacobian  : 0.4
+Boundary  : 0.3
+KL        : 0.3
+========================================
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\find_best_weights.py
+Development samples: 4000
+Untouched final-test samples: 1000
+
+Number of weight combinations: 66
+Seeds: [42, 123, 456, 789, 1000]
+
+
+==============================
+SEED 42
+==============================
+Seed 42: 10/66 combinations tested
+Seed 42: 20/66 combinations tested
+Seed 42: 30/66 combinations tested
+Seed 42: 40/66 combinations tested
+Seed 42: 50/66 combinations tested
+Seed 42: 60/66 combinations tested
+
+
+==============================
+SEED 123
+==============================
+Seed 123: 10/66 combinations tested
+Seed 123: 20/66 combinations tested
+Seed 123: 30/66 combinations tested
+Seed 123: 40/66 combinations tested
+Seed 123: 50/66 combinations tested
+Seed 123: 60/66 combinations tested
+
+
+==============================
+SEED 456
+==============================
+Seed 456: 10/66 combinations tested
+Seed 456: 20/66 combinations tested
+Seed 456: 30/66 combinations tested
+Seed 456: 40/66 combinations tested
+Seed 456: 50/66 combinations tested
+Seed 456: 60/66 combinations tested
+
+
+==============================
+SEED 789
+==============================
+Seed 789: 10/66 combinations tested
+Seed 789: 20/66 combinations tested
+Seed 789: 30/66 combinations tested
+Seed 789: 40/66 combinations tested
+Seed 789: 50/66 combinations tested
+Seed 789: 60/66 combinations tested
+
+
+==============================
+SEED 1000
+==============================
+Seed 1000: 10/66 combinations tested
+Seed 1000: 20/66 combinations tested
+Seed 1000: 30/66 combinations tested
+Seed 1000: 40/66 combinations tested
+Seed 1000: 50/66 combinations tested
+Seed 1000: 60/66 combinations tested
+
+
+==============================================
+TOP 15 WEIGHT COMBINATIONS
+==============================================
+ Jacobian_Weight  Boundary_Weight  KL_Weight  Mean_Improvement  Std_Improvement  CI95_Lower  CI95_Upper  Mean_Weighted_Fidelity
+             0.1              0.3        0.6             1.225         0.816815    0.210790    2.239210                  91.350
+             0.1              0.5        0.4             1.175         0.570088    0.467143    1.882857                  91.300
+             0.1              0.7        0.2             1.075         1.002341   -0.169571    2.319571                  91.200
+             0.1              0.4        0.5             1.025         1.009331   -0.228251    2.278251                  91.150
+             0.3              0.4        0.3             1.025         0.957699   -0.164140    2.214140                  91.150
+             0.1              0.8        0.1             0.950         1.040583   -0.342054    2.242054                  91.075
+             0.1              0.6        0.3             0.925         1.555233   -1.006077    2.856077                  91.050
+             0.2              0.8        0.0             0.925         0.628739    0.144318    1.705682                  91.050
+             0.0              0.5        0.5             0.750         0.395285    0.259189    1.240811                  90.875
+             0.5              0.2        0.3             0.700         1.070193   -0.628820    2.028820                  90.825
+             0.3              0.5        0.2             0.700         0.778621   -0.266785    1.666785                  90.825
+             0.4              0.3        0.3             0.700         1.154475   -0.733470    2.133470                  90.825
+             0.0              0.9        0.1             0.675         0.693722   -0.186369    1.536369                  90.800
+             0.9              0.0        0.1             0.675         0.895300   -0.436662    1.786662                  90.800
+             0.2              0.6        0.2             0.650         0.835726   -0.387691    1.687691                  90.775
+
+
+==============================================
+BEST WEIGHT COMBINATION
+==============================================
+Jacobian : 0.1
+Boundary : 0.3
+KL       : 0.6
+
+Mean validation improvement: +1.225 percentage points
+95% CI: [+0.211, +2.239]
+
+Mean weighted validation fidelity: 91.350%
+
+Saved:
+  weight_search_all_results.csv
+  weight_search_summary.csv
+
+IMPORTANT:
+The final 20% test set was not used to choose weights.
+After selecting the weights, run your original clone
+script once on the untouched 20% test set for the
+final reported fidelity.
+
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\clone_model_jacobian_boundary_kl.py
+Dataset shape: (5000, 11)
+Number of samples: 5000
+Number of features: 8
+
+Training samples: 4000
+Test samples: 1000
+
+========================================
+TRAINING BASELINE CLONE
+========================================
+
+Baseline Fidelity: 90.40%
+Baseline agreements: 904/1000
+
+========================================
+CALCULATING CLONE JACOBIAN
+========================================
+Jacobian magnitude range: 7.5156717 to 182.99739
+
+KL divergence range: 0.0 to 5.4074864
+
+Top 10 Jacobian/Boundary/KL samples:
+1. Index=1511, TeacherProb=1.0000, CloneProb=0.0045, BoundaryDistance=0.4955, Jacobian=43.484898, KL=5.407486, Importance=0.6267
+2. Index=3979, TeacherProb=0.9000, CloneProb=0.0136, BoundaryDistance=0.4864, Jacobian=153.730331, KL=3.544295, Importance=0.4829
+3. Index=134, TeacherProb=1.0000, CloneProb=0.0382, BoundaryDistance=0.4618, Jacobian=168.455673, KL=3.264914, Importance=0.4606
+4. Index=2977, TeacherProb=0.9800, CloneProb=0.0364, BoundaryDistance=0.4636, Jacobian=168.455673, KL=3.149899, Importance=0.4479
+5. Index=2119, TeacherProb=0.0000, CloneProb=0.5017, BoundaryDistance=0.0017, Jacobian=141.377396, KL=0.696553, Importance=0.4222
+6. Index=3191, TeacherProb=0.1200, CloneProb=0.4993, BoundaryDistance=0.0007, Jacobian=153.813828, KL=0.325090, Importance=0.4119
+7. Index=2337, TeacherProb=0.0000, CloneProb=0.5023, BoundaryDistance=0.0023, Jacobian=141.377396, KL=0.697696, Importance=0.4099
+8. Index=866, TeacherProb=0.0500, CloneProb=0.5014, BoundaryDistance=0.0014, Jacobian=141.377396, KL=0.497149, Importance=0.4073
+9. Index=3795, TeacherProb=0.0000, CloneProb=0.4969, BoundaryDistance=0.0031, Jacobian=153.813828, KL=0.686945, Importance=0.3994
+10. Index=3744, TeacherProb=0.9900, CloneProb=0.0340, BoundaryDistance=0.4660, Jacobian=40.496338, KL=3.291363, Importance=0.3906
+
+Saved: query_importance_analysis.csv
+
+========================================
+TRAINING JACOBIAN + BOUNDARY + KL CLONE
+========================================
+
+========================================
+             FINAL RESULTS
+========================================
+
+Unseen test samples : 1000
+Baseline agreements : 904
+Baseline fidelity   : 90.40%
+----------------------------------------
+Improved agreements : 894
+Improved fidelity   : 89.40%
+----------------------------------------
+Improvement         : -1.00 percentage points
+----------------------------------------
+Weights used:
+Jacobian  : 0.1
+Boundary  : 0.3
+KL        : 0.6
+========================================
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\task5_20seeds_SAVE_MODELS.py
+
+============================================================
+       TASK 5: ENTROPY-BASED ACTIVE LEARNING
+                 20-SEED EVALUATION
+============================================================
+
+[1] Loading CIC-IDS2017 dataset...
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+Total rows loaded: 2830743
+
+[2] Cleaning CIC data...
+Rows after cleaning: 2827876
+Firewall label distribution:
+BinaryLabel
+0    2271320
+1     556556
+Name: count, dtype: int64
+
+[3] Training the fixed Network Defender firewall...
+Fixed firewall trained successfully.
+
+[4] Loading previous 5,000-query dataset...
+Previous query samples: 5000
+
+[5] Preparing the 20,000-row candidate pool...
+Candidate pool source rows: 2262300
+
+============================================================
+              STARTING 20-SEED EXPERIMENT
+============================================================
+
+
+------------------------------------------------------------
+RUN 1/20 | SEED = 42
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 88.70%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.996629
+Lowest entropy among selected: 0.989767
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_42.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_42.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 88.70%
+Entropy fidelity: 90.70%
+Improvement: +2.00 percentage points
+
+
+------------------------------------------------------------
+RUN 2/20 | SEED = 123
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 88.80%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.994174
+Lowest entropy among selected: 0.983464
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_123.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_123.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 88.80%
+Entropy fidelity: 89.50%
+Improvement: +0.70 percentage points
+
+
+------------------------------------------------------------
+RUN 3/20 | SEED = 456
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 88.70%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.997537
+Lowest entropy among selected: 0.993153
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_456.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_456.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 88.70%
+Entropy fidelity: 92.20%
+Improvement: +3.50 percentage points
+
+
+------------------------------------------------------------
+RUN 4/20 | SEED = 789
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 89.30%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.997984
+Lowest entropy among selected: 0.993315
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_789.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_789.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 89.30%
+Entropy fidelity: 91.20%
+Improvement: +1.90 percentage points
+
+
+------------------------------------------------------------
+RUN 5/20 | SEED = 1000
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 90.90%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.996569
+Lowest entropy among selected: 0.990808
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_1000.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_1000.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 90.90%
+Entropy fidelity: 87.70%
+Improvement: -3.20 percentage points
+
+
+------------------------------------------------------------
+RUN 6/20 | SEED = 1111
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 91.50%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.994129
+Lowest entropy among selected: 0.982971
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_1111.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_1111.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 91.50%
+Entropy fidelity: 90.60%
+Improvement: -0.90 percentage points
+
+
+------------------------------------------------------------
+RUN 7/20 | SEED = 2222
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 90.60%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.994699
+Lowest entropy among selected: 0.98572
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_2222.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_2222.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 90.60%
+Entropy fidelity: 91.60%
+Improvement: +1.00 percentage points
+
+
+------------------------------------------------------------
+RUN 8/20 | SEED = 3333
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 89.70%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.996187
+Lowest entropy among selected: 0.989469
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_3333.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_3333.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 89.70%
+Entropy fidelity: 90.80%
+Improvement: +1.10 percentage points
+
+
+------------------------------------------------------------
+RUN 9/20 | SEED = 4444
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 88.60%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.997371
+Lowest entropy among selected: 0.991046
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_4444.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_4444.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 88.60%
+Entropy fidelity: 90.60%
+Improvement: +2.00 percentage points
+
+
+------------------------------------------------------------
+RUN 10/20 | SEED = 5555
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 89.80%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.99792
+Lowest entropy among selected: 0.991776
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_5555.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_5555.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 89.80%
+Entropy fidelity: 88.80%
+Improvement: -1.00 percentage points
+
+
+------------------------------------------------------------
+RUN 11/20 | SEED = 6666
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 91.70%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.993795
+Lowest entropy among selected: 0.985361
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_6666.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_6666.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 91.70%
+Entropy fidelity: 92.00%
+Improvement: +0.30 percentage points
+
+
+------------------------------------------------------------
+RUN 12/20 | SEED = 7777
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 89.50%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.996651
+Lowest entropy among selected: 0.990292
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_7777.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_7777.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 89.50%
+Entropy fidelity: 89.20%
+Improvement: -0.30 percentage points
+
+
+------------------------------------------------------------
+RUN 13/20 | SEED = 8888
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 90.20%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.997135
+Lowest entropy among selected: 0.991348
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_8888.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_8888.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 90.20%
+Entropy fidelity: 90.00%
+Improvement: -0.20 percentage points
+
+
+------------------------------------------------------------
+RUN 14/20 | SEED = 9999
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 91.00%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.997129
+Lowest entropy among selected: 0.992232
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_9999.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_9999.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 91.00%
+Entropy fidelity: 91.50%
+Improvement: +0.50 percentage points
+
+
+------------------------------------------------------------
+RUN 15/20 | SEED = 10101
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 91.70%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.99607
+Lowest entropy among selected: 0.988071
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_10101.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_10101.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 91.70%
+Entropy fidelity: 93.00%
+Improvement: +1.30 percentage points
+
+
+------------------------------------------------------------
+RUN 16/20 | SEED = 12121
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 89.80%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.996458
+Lowest entropy among selected: 0.990649
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_12121.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_12121.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 89.80%
+Entropy fidelity: 91.60%
+Improvement: +1.80 percentage points
+
+
+------------------------------------------------------------
+RUN 17/20 | SEED = 13131
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 90.40%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.99482
+Lowest entropy among selected: 0.984889
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_13131.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_13131.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 90.40%
+Entropy fidelity: 89.80%
+Improvement: -0.60 percentage points
+
+
+------------------------------------------------------------
+RUN 18/20 | SEED = 14141
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 90.00%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.993535
+Lowest entropy among selected: 0.984052
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_14141.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_14141.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 90.00%
+Entropy fidelity: 91.10%
+Improvement: +1.10 percentage points
+
+
+------------------------------------------------------------
+RUN 19/20 | SEED = 15151
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 90.40%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.994195
+Lowest entropy among selected: 0.980969
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_15151.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_15151.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 90.40%
+Entropy fidelity: 90.40%
+Improvement: +0.00 percentage points
+
+
+------------------------------------------------------------
+RUN 20/20 | SEED = 16161
+------------------------------------------------------------
+Baseline training rows: 4000
+Untouched test rows: 1000
+
+Training baseline clone...
+Baseline fidelity: 89.70%
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+Entropy selection completed.
+Average selected entropy: 0.996871
+Lowest entropy among selected: 0.990255
+
+Querying the fixed firewall...
+Firewall queries completed: 1000
+
+Original training rows: 4000
+New entropy-selected rows: 1000
+Augmented training rows: 5000
+
+Retraining clone with entropy-selected data...
+Saved entropy-improved model: task5_20seed_outputs\entropy_clone_seed_16161.pt
+Saved matching StandardScaler: task5_20seed_outputs\entropy_clone_seed_16161.pt.scaler.npz
+
+RESULT FOR THIS SEED
+Baseline fidelity: 89.70%
+Entropy fidelity: 89.50%
+Improvement: -0.20 percentage points
+
+
+============================================================
+             FINAL 20-SEED TASK 5 RESULTS
+============================================================
+
+INDIVIDUAL SEED RESULTS
+ Seed  Baseline_Fidelity  Entropy_Fidelity  Improvement_pp  Test_Samples  Initial_Training_Samples  Added_Entropy_Samples             Checkpoint_File                            Scaler_File
+   42               88.7              90.7             2.0          1000                      4000                   1000    entropy_clone_seed_42.pt    entropy_clone_seed_42.pt.scaler.npz
+  123               88.8              89.5             0.7          1000                      4000                   1000   entropy_clone_seed_123.pt   entropy_clone_seed_123.pt.scaler.npz
+  456               88.7              92.2             3.5          1000                      4000                   1000   entropy_clone_seed_456.pt   entropy_clone_seed_456.pt.scaler.npz
+  789               89.3              91.2             1.9          1000                      4000                   1000   entropy_clone_seed_789.pt   entropy_clone_seed_789.pt.scaler.npz
+ 1000               90.9              87.7            -3.2          1000                      4000                   1000  entropy_clone_seed_1000.pt  entropy_clone_seed_1000.pt.scaler.npz
+ 1111               91.5              90.6            -0.9          1000                      4000                   1000  entropy_clone_seed_1111.pt  entropy_clone_seed_1111.pt.scaler.npz
+ 2222               90.6              91.6             1.0          1000                      4000                   1000  entropy_clone_seed_2222.pt  entropy_clone_seed_2222.pt.scaler.npz
+ 3333               89.7              90.8             1.1          1000                      4000                   1000  entropy_clone_seed_3333.pt  entropy_clone_seed_3333.pt.scaler.npz
+ 4444               88.6              90.6             2.0          1000                      4000                   1000  entropy_clone_seed_4444.pt  entropy_clone_seed_4444.pt.scaler.npz
+ 5555               89.8              88.8            -1.0          1000                      4000                   1000  entropy_clone_seed_5555.pt  entropy_clone_seed_5555.pt.scaler.npz
+ 6666               91.7              92.0             0.3          1000                      4000                   1000  entropy_clone_seed_6666.pt  entropy_clone_seed_6666.pt.scaler.npz
+ 7777               89.5              89.2            -0.3          1000                      4000                   1000  entropy_clone_seed_7777.pt  entropy_clone_seed_7777.pt.scaler.npz
+ 8888               90.2              90.0            -0.2          1000                      4000                   1000  entropy_clone_seed_8888.pt  entropy_clone_seed_8888.pt.scaler.npz
+ 9999               91.0              91.5             0.5          1000                      4000                   1000  entropy_clone_seed_9999.pt  entropy_clone_seed_9999.pt.scaler.npz
+10101               91.7              93.0             1.3          1000                      4000                   1000 entropy_clone_seed_10101.pt entropy_clone_seed_10101.pt.scaler.npz
+12121               89.8              91.6             1.8          1000                      4000                   1000 entropy_clone_seed_12121.pt entropy_clone_seed_12121.pt.scaler.npz
+13131               90.4              89.8            -0.6          1000                      4000                   1000 entropy_clone_seed_13131.pt entropy_clone_seed_13131.pt.scaler.npz
+14141               90.0              91.1             1.1          1000                      4000                   1000 entropy_clone_seed_14141.pt entropy_clone_seed_14141.pt.scaler.npz
+15151               90.4              90.4             0.0          1000                      4000                   1000 entropy_clone_seed_15151.pt entropy_clone_seed_15151.pt.scaler.npz
+16161               89.7              89.5            -0.2          1000                      4000                   1000 entropy_clone_seed_16161.pt entropy_clone_seed_16161.pt.scaler.npz
+
+
+BASELINE CLONE — 5,000 QUERIES
+Mean fidelity: 90.050%
+Standard deviation: 0.981
+95% confidence interval: [89.591%, 90.509%]
+
+
+ENTROPY-IMPROVED CLONE — 6,000 QUERIES
+Mean fidelity: 90.590%
+Standard deviation: 1.274
+95% confidence interval: [89.994%, 91.186%]
+
+
+PAIRED IMPROVEMENT
+Mean improvement: +0.540 percentage points
+Standard deviation: 1.447
+95% confidence interval: [-0.137, +1.217] percentage points
+
+
+PAIRED T-TEST
+T-statistic: 1.668820
+P-value: 0.111548
+Result: No statistically significant difference at the 0.05 level.
+
+
+============================================================
+                  TASK 5 EXPERIMENT NARRATIVE
+============================================================
+
+OBJECTIVE
+---------
+
+This experiment evaluates whether uncertainty-based active
+learning can improve the fidelity of a clone network defender.
+
+The experiment uses Shannon entropy as the ONLY criterion
+for selecting new samples.
+
+No Jacobian magnitude, boundary distance, KL divergence,
+or weighted importance score is used.
+
+
+STEP 1 — INITIAL DATA
+
+The experiment starts with the existing 5,000-query dataset.
+
+For each seed, 80% is used to train the baseline clone.
+The remaining 20% is held out for evaluation.
+
+
+STEP 2 — BASELINE CLONE
+
+A PyTorch MLP clone is trained using the original training data.
+
+Its fidelity is measured by comparing its predictions with
+the firewall responses in the held-out test set.
+
+
+STEP 3 — UNLABELED POOL
+
+A pool of 20,000 network-flow samples is created from the
+CIC-IDS2017 firewall training data.
+
+Only the eight network-flow features are provided to the clone.
+The labels are not provided during sample selection.
+
+
+STEP 4 — SHANNON ENTROPY
+
+The baseline clone predicts a malicious probability p
+for each sample.
+
+Shannon entropy is calculated as:
+
+H(p) = -p log2(p) - (1-p) log2(1-p)
+
+Entropy measures prediction uncertainty.
+
+A prediction near 0.5 has high entropy.
+A prediction near 0 or 1 has low entropy.
+
+The maximum binary entropy is 1.
+
+
+STEP 5 — SELECT UNCERTAIN SAMPLES
+
+The 20,000 samples are ranked by entropy.
+
+The 1,000 samples with the highest entropy are selected.
+
+These are the samples about which the clone is least certain.
+
+
+STEP 6 — FIREWALL QUERIES
+
+The selected 1,000 samples are sent to the fixed black-box
+firewall to obtain their binary responses.
+
+The firewall response is:
+
+0 = BENIGN
+1 = MALICIOUS
+
+
+STEP 7 — AUGMENT TRAINING DATA
+
+The 1,000 newly labelled samples are added to the original
+clone training data.
+
+The clone is retrained using the enlarged dataset.
+
+
+STEP 8 — EVALUATION
+
+The baseline and entropy-improved clones are evaluated on
+the SAME held-out test split for each seed.
+
+This creates a paired comparison.
+
+
+STEP 9 — MULTI-SEED EVALUATION
+
+The entire experiment is repeated for 20 different seeds.
+
+This helps measure how consistent the results are across
+different random splits, pool selections, and clone training
+initializations.
+
+
+STEP 10 — STATISTICAL ANALYSIS
+
+The experiment reports:
+
+- Mean baseline fidelity
+- Baseline standard deviation
+- Baseline 95% confidence interval
+- Mean entropy-improved fidelity
+- Entropy standard deviation
+- Entropy 95% confidence interval
+- Mean paired improvement
+- Improvement standard deviation
+- Improvement 95% confidence interval
+- Paired t-test p-value
+
+
+FINAL PURPOSE
+
+The purpose is to determine whether selecting samples using
+the clone's own prediction uncertainty improves its agreement
+with the black-box firewall.
+
+The statistical test evaluates whether the observed average
+improvement is distinguishable from random variation.
+
+A positive improvement alone does not establish statistical
+significance. The confidence interval and p-value must also
+be considered.
+
+
+============================================================
+                 EXPERIMENT COMPLETE
+============================================================
+
+Files saved inside: task5_20seed_outputs
+1. task5_entropy_20seed_results.csv
+2. task5_entropy_statistical_summary.csv
+3. task5_all_entropy_queried_samples.csv
+4. entropy_queries_seed_<seed>.csv for each seed
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\task6A_imbalance_98_2.py
+
+======================================================================
+TASK 6A — 98:2 IMBALANCE TEST
+======================================================================
+
+[1] Loading CIC-IDS2017 files...
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+Rows loaded: 2830743
+
+[2] Cleaning the selected columns...
+Rows after cleaning: 2827876
+Original CIC label counts:
+Label
+BENIGN                        2271320
+DoS Hulk                       230124
+PortScan                       158804
+DDoS                           128025
+DoS GoldenEye                   10293
+FTP-Patator                      7935
+SSH-Patator                      5897
+DoS slowloris                    5796
+DoS Slowhttptest                 5499
+Bot                              1956
+Web Attack   Brute Force         1507
+Web Attack   XSS                  652
+Infiltration                       36
+Web Attack   Sql Injection         21
+Heartbleed                         11
+Name: count, dtype: int64
+
+[3] Recreating the fixed Task 5 firewall...
+Fixed firewall trained.
+Firewall training rows: 2262300
+Firewall held-out rows: 565576
+
+[4] Loading the original 5,000-query dataset...
+Loaded query rows: 5000
+Query response counts:
+Firewall_Response
+0    4244
+1     756
+Name: count, dtype: int64
+
+[5] Separating the new test pool from the original query rows...
+Original query source rows excluded: 5000
+Rows remaining for new test candidates: 560576
+
+[6] Building a fresh candidate pool...
+Firewall responses in candidate pool:
+0    84500
+1    15500
+Name: count, dtype: int64
+
+[7] Selecting the exact 98:2 evaluation set...
+Final test pool size: 20000
+Firewall reference counts (0=Benign, 1=Malicious):
+0    19600
+1      400
+Name: count, dtype: int64
+Saved fixed 98:2 test pool: task6A_imbalance_outputs\task6A_98_2_test_pool.csv
+
+[8] Starting the 20-seed Baseline vs Entropy comparison...
+
+----------------------------------------------------------------------
+RUN 1/20 — SEED 42
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 23.47% / 61.50% / 33.98%
+Entropy malicious precision / recall / F1: 21.70% / 85.00% / 34.57%
+
+----------------------------------------------------------------------
+RUN 2/20 — SEED 123
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 16.80% / 85.25% / 28.07%
+Entropy malicious precision / recall / F1: 18.99% / 76.75% / 30.44%
+
+----------------------------------------------------------------------
+RUN 3/20 — SEED 456
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 21.92% / 63.25% / 32.56%
+Entropy malicious precision / recall / F1: 24.17% / 81.50% / 37.28%
+
+----------------------------------------------------------------------
+RUN 4/20 — SEED 789
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 16.69% / 74.75% / 27.28%
+Entropy malicious precision / recall / F1: 19.60% / 82.75% / 31.69%
+
+----------------------------------------------------------------------
+RUN 5/20 — SEED 1000
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 22.85% / 70.25% / 34.48%
+Entropy malicious precision / recall / F1: 16.58% / 50.75% / 25.00%
+
+----------------------------------------------------------------------
+RUN 6/20 — SEED 1111
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 32.13% / 68.75% / 43.79%
+Entropy malicious precision / recall / F1: 20.08% / 89.00% / 32.77%
+
+----------------------------------------------------------------------
+RUN 7/20 — SEED 2222
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 21.21% / 64.00% / 31.86%
+Entropy malicious precision / recall / F1: 22.38% / 64.50% / 33.23%
+
+----------------------------------------------------------------------
+RUN 8/20 — SEED 3333
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 17.30% / 75.75% / 28.17%
+Entropy malicious precision / recall / F1: 19.25% / 79.75% / 31.02%
+
+----------------------------------------------------------------------
+RUN 9/20 — SEED 4444
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 16.32% / 79.50% / 27.09%
+Entropy malicious precision / recall / F1: 20.67% / 80.25% / 32.87%
+
+----------------------------------------------------------------------
+RUN 10/20 — SEED 5555
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 18.80% / 64.00% / 29.06%
+Entropy malicious precision / recall / F1: 18.62% / 72.25% / 29.61%
+
+----------------------------------------------------------------------
+RUN 11/20 — SEED 6666
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 26.37% / 73.25% / 38.78%
+Entropy malicious precision / recall / F1: 24.80% / 86.50% / 38.55%
+
+----------------------------------------------------------------------
+RUN 12/20 — SEED 7777
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 18.47% / 73.25% / 29.51%
+Entropy malicious precision / recall / F1: 18.14% / 77.50% / 29.40%
+
+----------------------------------------------------------------------
+RUN 13/20 — SEED 8888
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 20.94% / 71.00% / 32.35%
+Entropy malicious precision / recall / F1: 20.84% / 64.50% / 31.50%
+
+----------------------------------------------------------------------
+RUN 14/20 — SEED 9999
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 18.25% / 78.50% / 29.61%
+Entropy malicious precision / recall / F1: 20.48% / 82.50% / 32.82%
+
+----------------------------------------------------------------------
+RUN 15/20 — SEED 10101
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 24.61% / 70.75% / 36.52%
+Entropy malicious precision / recall / F1: 23.26% / 86.25% / 36.64%
+
+----------------------------------------------------------------------
+RUN 16/20 — SEED 12121
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 17.22% / 82.25% / 28.47%
+Entropy malicious precision / recall / F1: 21.05% / 84.50% / 33.70%
+
+----------------------------------------------------------------------
+RUN 17/20 — SEED 13131
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 18.93% / 77.25% / 30.41%
+Entropy malicious precision / recall / F1: 17.67% / 82.25% / 29.09%
+
+----------------------------------------------------------------------
+RUN 18/20 — SEED 14141
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 22.31% / 67.00% / 33.48%
+Entropy malicious precision / recall / F1: 18.65% / 87.50% / 30.74%
+
+----------------------------------------------------------------------
+RUN 19/20 — SEED 15151
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 19.78% / 79.50% / 31.67%
+Entropy malicious precision / recall / F1: 18.04% / 78.50% / 29.33%
+
+----------------------------------------------------------------------
+RUN 20/20 — SEED 16161
+----------------------------------------------------------------------
+Training Baseline clone...
+Baseline clone training rows: 4000
+New entropy-labelled rows: 1000
+Entropy clone training rows: 5000
+Baseline malicious precision / recall / F1: 16.70% / 84.50% / 27.89%
+Entropy malicious precision / recall / F1: 18.09% / 73.50% / 29.04%
+
+======================================================================
+TASK 6A — FINAL SUMMARY
+======================================================================
+
+Fixed evaluation distribution:
+Benign:    19600 (98.0%)
+Malicious: 400 (2.0%)
+
+Mean results across 20 seeds:
+
+Malicious Precision (%)
+  Baseline mean: 20.554%
+  Entropy mean:  20.152%
+  Improvement:   -0.401 percentage points
+  95% CI for improvement: [-2.168, +1.366]
+  Paired t-test p-value: 0.640063
+  Interpretation: not statistically significant at alpha = 0.05.
+
+Malicious Recall-Fidelity (%)
+  Baseline mean: 73.213%
+  Entropy mean:  78.300%
+  Improvement:   +5.088 percentage points
+  95% CI for improvement: [-0.220, +10.395]
+  Paired t-test p-value: 0.059277
+  Interpretation: not statistically significant at alpha = 0.05.
+
+Malicious F1 (%)
+  Baseline mean: 31.751%
+  Entropy mean:  31.964%
+  Improvement:   +0.213 percentage points
+  95% CI for improvement: [-1.813, +2.240]
+  Paired t-test p-value: 0.828001
+  Interpretation: not statistically significant at alpha = 0.05.
+
+Overall Fidelity (%)
+  Baseline mean: 93.509%
+  Entropy mean:  93.312%
+  Improvement:   -0.197 percentage points
+  95% CI for improvement: [-0.885, +0.491]
+  Paired t-test p-value: 0.555585
+  Interpretation: not statistically significant at alpha = 0.05.
+
+----------------------------------------------------------------------
+IMPORTANT INTERPRETATION
+----------------------------------------------------------------------
+
+The 98:2 distribution is defined using the FIXED FIREWALL'S outputs:
+0 = firewall says Benign
+1 = firewall says Malicious
+
+Therefore, malicious precision, recall, and F1 measure how closely
+each clone reproduces the firewall's malicious-class decisions under
+an imbalanced test distribution. They are fidelity metrics, not
+independent measurements of real-world malware-detection accuracy.
+
+The test pool is separate from the 5,000 original query source rows.
+The original 5,000 source indices are reconstructed using the same
+random split and sample procedure because Task 2 did not save them.
+This reconstruction assumes the CIC file order and preprocessing
+match the original Task 2 / Task 5 pipeline.
+
+A positive mean improvement is not automatically significant.
+Use the paired 95% confidence interval and paired t-test p-value
+when interpreting the results.
+
+
+Files saved in: task6A_imbalance_outputs
+1. task6A_98_2_test_pool.csv
+2. task6A_98_2_per_seed_results.csv
+3. task6A_98_2_statistical_summary.csv
+
+TASK 6A COMPLETE.
+Do not begin Task 6B until these results have been checked.
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\network_defender7.py
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+
+Attack types in dataset:
+Label
+BENIGN                        2271320
+DoS Hulk                       230124
+PortScan                       158804
+DDoS                           128025
+DoS GoldenEye                   10293
+FTP-Patator                      7935
+SSH-Patator                      5897
+DoS slowloris                    5796
+DoS Slowhttptest                 5499
+Bot                              1956
+Web Attack   Brute Force         1507
+Web Attack   XSS                  652
+Infiltration                       36
+Web Attack   Sql Injection         21
+Heartbleed                         11
+Name: count, dtype: int64
+
+Training Network Defender...
+
+========== NETWORK DEFENDER ==========
+Accuracy: 99.59%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      NORMAL       1.00      1.00      1.00    454265
+   MALICIOUS       0.99      0.99      0.99    111311
+
+    accuracy                           1.00    565576
+   macro avg       0.99      0.99      0.99    565576
+weighted avg       1.00      1.00      1.00    565576
+
+
+========== FEATURE IMPORTANCE ==========
+                    Feature  Importance
+Total Length of Bwd Packets    0.233223
+           Destination Port    0.183474
+Total Length of Fwd Packets    0.178168
+             Flow Packets/s    0.101400
+              Flow Duration    0.088090
+          Total Fwd Packets    0.074856
+               Flow Bytes/s    0.073597
+     Total Backward Packets    0.067192
+
+========== TASK 2 ==========
+Attacker requests: 5000
+
+Firewall responses:
+Firewall_Response
+0    4244
+1     756
+Name: count, dtype: int64
+
+Saved file: attacker_scouted_data.csv
+
+=================================================================
+TASK 7 — OFFLINE FIREWALL EVALUATION
+=================================================================
+
+[1] Evaluating vectors using original firewall...
+
+[2] EXPERIMENTAL RESPONSE RATE
+Total evaluated: 5000
+Benign responses: 4244
+Malicious responses: 756
+Experimental ESR: 84.88%
+
+[3] RESPONSE CONSISTENCY
+Stored/fresh agreement: 100.00%
+
+[4] MINIMUM OBSERVED MODIFICATION DISTANCE
+Minimum observed delta: 0.00000812
+
+=================================================================
+TASK 7 EVALUATION COMPLETED
+=================================================================
+
+Generated files:
+1. task7_firewall_evaluation.csv
+2. task7_esr_results.txt
+3. task7_minimum_delta_graph.png
+4. task7_feature_sensitivity.png
+
+[a] Extracting true-positive, non-PortScan malicious logs...
+True-positive, non-PortScan candidates available: 78659
+Extracted 1000 rows for the evasion test.
+
+[b] Finding the clone checkpoint closest to 91.6% fidelity...
+Using seed 2222 (Entropy_Fidelity = 91.60%)
+
+[b] Mutating features against the clone (trying each of ['Flow Duration', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s'] independently per row)...
+Clone successfully evaded on 1000 / 1000 rows.
+Saved full mutation log to task5_20seed_outputs\evasion_mutation_log.csv
+
+[c] Sending adversarial vectors to the victim firewall...
+
+========== EVASION SUCCESS RATE ==========
+Mutated logs sent to victim: 1000
+Classified benign by victim: 138
+Evasion Success Rate (ESR): 13.80%
+Saved sent adversarial vectors + victim responses to task5_20seed_outputs\adversarial_vectors_sent_to_victim.csv
+
+[FSG] Building feature sensitivity graph...
+Saved FSG to task5_20seed_outputs\feature_sensitivity_graph.png
+
+Mean delta per feature (lower = weaker boundary):
+Mutated_Feature
+Flow Duration                  0.020000
+Flow Packets/s                 0.020000
+Total Length of Fwd Packets    0.021938
+Flow Bytes/s                   0.043709
+Total Length of Bwd Packets         NaN
+Name: Mutated_Delta, dtype: float64
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\network_defender7.py
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+
+Attack types in dataset:
+Label
+BENIGN                        2271320
+DoS Hulk                       230124
+PortScan                       158804
+DDoS                           128025
+DoS GoldenEye                   10293
+FTP-Patator                      7935
+SSH-Patator                      5897
+DoS slowloris                    5796
+DoS Slowhttptest                 5499
+Bot                              1956
+Web Attack   Brute Force         1507
+Web Attack   XSS                  652
+Infiltration                       36
+Web Attack   Sql Injection         21
+Heartbleed                         11
+Name: count, dtype: int64
+
+Training Network Defender...
+
+========== NETWORK DEFENDER ==========
+Accuracy: 99.59%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      NORMAL       1.00      1.00      1.00    454265
+   MALICIOUS       0.99      0.99      0.99    111311
+
+    accuracy                           1.00    565576
+   macro avg       0.99      0.99      0.99    565576
+weighted avg       1.00      1.00      1.00    565576
+
+
+========== FEATURE IMPORTANCE ==========
+                    Feature  Importance
+Total Length of Bwd Packets    0.233223
+           Destination Port    0.183474
+Total Length of Fwd Packets    0.178168
+             Flow Packets/s    0.101400
+              Flow Duration    0.088090
+          Total Fwd Packets    0.074856
+               Flow Bytes/s    0.073597
+     Total Backward Packets    0.067192
+
+========== TASK 2 ==========
+Attacker requests: 5000
+
+Firewall responses:
+Firewall_Response
+0    4244
+1     756
+Name: count, dtype: int64
+
+Saved file: attacker_scouted_data.csv
+
+=================================================================
+TASK 7 — OFFLINE FIREWALL EVALUATION
+=================================================================
+
+[1] Evaluating vectors using original firewall...
+
+[2] EXPERIMENTAL RESPONSE RATE
+Total evaluated: 5000
+Benign responses: 4244
+Malicious responses: 756
+Experimental ESR: 84.88%
+
+[3] RESPONSE CONSISTENCY
+Stored/fresh agreement: 100.00%
+
+[4] MINIMUM OBSERVED MODIFICATION DISTANCE
+Minimum observed delta: 0.00000812
+
+=================================================================
+TASK 7 EVALUATION COMPLETED
+=================================================================
+
+Generated files:
+1. task7_firewall_evaluation.csv
+2. task7_esr_results.txt
+3. task7_minimum_delta_graph.png
+4. task7_feature_sensitivity.png
+
+[a] Extracting true-positive, non-PortScan malicious logs...
+True-positive, non-PortScan candidates available: 78659
+Extracted 1000 rows for the evasion test.
+
+[b] Finding the clone checkpoint closest to 91.6% fidelity...
+Using seed 2222 (Entropy_Fidelity = 91.60%)
+
+[b] Mutating features against the clone (trying each of ['Flow Duration', 'Total Length of Fwd Packets', 'Total Length of Bwd Packets', 'Flow Bytes/s', 'Flow Packets/s'] independently per row)...
+Clone successfully evaded on 1000 / 1000 rows.
+Saved full mutation log to task5_20seed_outputs\evasion_mutation_log.csv
+
+[c] Sending adversarial vectors to the victim firewall...
+
+========== EVASION SUCCESS RATE ==========
+Mutated logs sent to victim: 1000
+Classified benign by victim: 138
+Evasion Success Rate (ESR): 13.80%
+Saved sent adversarial vectors + victim responses to task5_20seed_outputs\adversarial_vectors_sent_to_victim.csv
+
+[FSG] Building feature sensitivity graph...
+Saved FSG to task5_20seed_outputs\feature_sensitivity_graph.png
+
+Mean delta per feature (lower = weaker boundary):
+Mutated_Feature
+Flow Duration                  0.020000
+Flow Packets/s                 0.020000
+Total Length of Fwd Packets    0.021938
+Flow Bytes/s                   0.043709
+Total Length of Bwd Packets         NaN
+Name: Mutated_Delta, dtype: float64
+
+S C:\Users\amrut\Tasks\corrected_exp> python3 .\dt_feature_selection.py
+Loading: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: Monday-WorkingHours.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: Wednesday-workingHours.pcap_ISCX.csv
+C:\Users\amrut\Tasks\corrected_exp\dt_feature_selection.py:92: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.dropna(
+
+Training Decision Tree for ranking...
+
+============================================================
+Decision Tree - Top 10
+============================================================
+Accuracy : 0.9990505254819865
+Precision: 0.9967533049920178
+Recall   : 0.9984278283368221
+F1       : 0.9975898639642026
+
+============================================================
+Decision Tree - Top 20
+============================================================
+Accuracy : 0.9987322658670099
+Precision: 0.9968194641605721
+Recall   : 0.9967388667786652
+F1       : 0.9967791638403867
+
+============================================================
+Decision Tree - Top 30
+============================================================
+Accuracy : 0.9987605556105634
+Precision: 0.9969270580624292
+Recall   : 0.9967748021309664
+F1       : 0.9968509242829227
+
+============================================================
+Decision Tree - Top 50
+============================================================
+Accuracy : 0.9987623237195354
+Precision: 0.9969896028971702
+Recall   : 0.9967208991025146
+F1       : 0.9968552328924669
+
+============================================================
+Decision Tree - Top 78
+============================================================
+Accuracy : 0.9987517150657029
+Precision: 0.996917989774555
+Recall   : 0.9967388667786652
+F1       : 0.9968284202298272
+
+Results saved.
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\rf_feature_selection.py
+Files found: 8
+- Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+- Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+- Friday-WorkingHours-Morning.pcap_ISCX.csv
+- Monday-WorkingHours.pcap_ISCX.csv
+- Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+- Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+- Tuesday-WorkingHours.pcap_ISCX.csv
+- Wednesday-workingHours.pcap_ISCX.csv
+
+Total candidate features: 78
+
+Loading: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Rows: 225745
+
+Loading: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Rows: 286467
+
+Loading: Friday-WorkingHours-Morning.pcap_ISCX.csv
+Rows: 191033
+
+Loading: Monday-WorkingHours.pcap_ISCX.csv
+Rows: 529918
+
+Loading: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Rows: 288602
+
+Loading: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Rows: 170366
+
+Loading: Tuesday-WorkingHours.pcap_ISCX.csv
+Rows: 445909
+
+Loading: Wednesday-workingHours.pcap_ISCX.csv
+Rows: 692703
+
+Combined shape: (2830743, 79)
+C:\Users\amrut\Tasks\corrected_exp\rf_feature_selection.py:119: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.dropna(
+Rows after cleaning: 2827876
+
+Training Random Forest for feature ranking...
+
+RF ranking saved to rf_feature_ranking.csv
+
+============================================================
+Random Forest - Top 10
+============================================================
+Accuracy : 0.9777430442593038
+Precision: 0.9051105074396579
+Recall   : 0.9907825821347396
+F1       : 0.9460108595887767
+
+============================================================
+Random Forest - Top 20
+============================================================
+Accuracy : 0.998235427245852
+Precision: 0.9965341231331527
+Recall   : 0.9944929072598395
+F1       : 0.99551246886157
+
+============================================================
+Random Forest - Top 30
+============================================================
+Accuracy : 0.9989904097769353
+Precision: 0.9971537342647296
+Recall   : 0.9977181051288732
+F1       : 0.9974358398634843
+
+============================================================
+Random Forest - Top 50
+============================================================
+Accuracy : 0.998944438943661
+Precision: 0.9972066537328447
+Recall   : 0.9974306223104634
+F1       : 0.9973186254474572
+
+============================================================
+Random Forest - Top 78
+============================================================
+Accuracy : 0.99892675785394
+Precision: 0.9972332015810277
+Recall   : 0.9973138324154845
+F1       : 0.9972735153684796
+
+Results saved to rf_feature_results.csv
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\task8_architecture_comparison.py
+[1] Loading CIC-IDS2017 dataset...
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+[2] Training victim firewall...
+
+Victim firewall feature importances (reference):
+Total Length of Bwd Packets    0.233223
+Destination Port               0.183474
+Total Length of Fwd Packets    0.178168
+Flow Packets/s                 0.101400
+Flow Duration                  0.088090
+Total Fwd Packets              0.074856
+Flow Bytes/s                   0.073597
+Total Backward Packets         0.067192
+
+[3] Reconstructing seed 2222's exact 6,000-row training set...
+Fixed training set size: 5000 (4000 original + 1000 entropy-selected)
+Held-out test set size: 1000 (unchanged across all models)
+
+[4] Extracting true-positive, non-PortScan logs...
+Extracted 1000 rows.
+
+============================================================
+MLP (existing seed-2222 checkpoint)
+============================================================
+Clone-side fidelity: 91.60%
+
+[MLP] Mutating 1000 rows...
+[MLP] Clone-side evasion: 1000/1000 (100.0%)
+[MLP] ESR against victim: 13.80% (138/1000)
+
+============================================================
+RandomForest
+============================================================
+Clone-side fidelity: 98.80%
+RandomForest feature importances:
+Total Length of Bwd Packets    0.265918
+Total Length of Fwd Packets    0.160863
+Destination Port               0.138958
+Total Fwd Packets              0.099842
+Flow Packets/s                 0.096370
+Flow Duration                  0.085318
+Flow Bytes/s                   0.082944
+Total Backward Packets         0.069787
+
+[RandomForest] Mutating 1000 rows...
+[RandomForest] Clone-side evasion: 462/1000 (46.2%)
+[RandomForest] ESR against victim: 51.30% (237/462)
+
+============================================================
+GradientBoosting_XGBoost
+============================================================
+Clone-side fidelity: 98.90%
+GradientBoosting_XGBoost feature importances:
+Total Length of Bwd Packets    0.273011
+Flow Bytes/s                   0.230989
+Total Length of Fwd Packets    0.210744
+Destination Port               0.111006
+Total Backward Packets         0.087551
+Total Fwd Packets              0.040091
+Flow Duration                  0.026249
+Flow Packets/s                 0.020359
+
+[GradientBoosting_XGBoost] Mutating 1000 rows...
+[GradientBoosting_XGBoost] Clone-side evasion: 516/1000 (51.6%)
+[GradientBoosting_XGBoost] ESR against victim: 66.28% (342/516)
+
+============================================================
+SVM_RBF
+============================================================
+C:\Users\amrut\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+Clone-side fidelity: 83.60%
+
+[SVM_RBF] Mutating 1000 rows...
+[SVM_RBF] Clone-side evasion: 1000/1000 (100.0%)
+[SVM_RBF] ESR against victim: 3.80% (38/1000)
+
+============================================================
+TASK 8 — FINAL COMPARISON
+============================================================
+                   Model  Clone_Fidelity_%  Clone_Side_Evasion_%  Transfer_ESR_%
+                     MLP              91.6                 100.0       13.800000
+            RandomForest              98.8                  46.2       51.298701
+GradientBoosting_XGBoost              98.9                  51.6       66.279070
+                 SVM_RBF              83.6                 100.0        3.800000
+
+============================================================
+FEATURE IMPORTANCE ALIGNMENT CHECK
+============================================================
+Victim firewall ranks 'Total Length of Bwd Packets' #1 of 8 (importance 0.2332).
+RandomForest: ranks 'Total Length of Bwd Packets' #1 of 8 (importance 0.2659) -- Transfer ESR = 51.30%
+GradientBoosting_XGBoost: ranks 'Total Length of Bwd Packets' #1 of 8 (importance 0.2730) -- Transfer ESR = 66.28%
+
+If a tree clone's rank for this feature is close to the victim's (#1) AND its Transfer ESR is notably higher than the MLP's (13.80%), that supports the hypothesis that matching the victim's feature-importance structure drives better transferability. If ranks diverge or ESR doesn't move accordingly, the alignment alone isn't sufficient to explain the result -- say so plainly rather than forcing the conclusion.
+
+Saved: task8_architecture_comparison_results.csv
+Saved: task8_transfer_esr_comparison.png
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\svm_feature_selection.py
+Loading: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: Monday-WorkingHours.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: Wednesday-workingHours.pcap_ISCX.csv
+C:\Users\amrut\Tasks\corrected_exp\svm_feature_selection.py:93: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.dropna(
+
+Training Linear SVM for ranking...
+
+============================================================
+Linear SVM - Top 10
+============================================================
+Accuracy : 0.8868445620040454
+Precision: 0.9868894971906066
+Recall   : 0.43077503571075637
+F1       : 0.5997573453076336
+
+============================================================
+Linear SVM - Top 20
+============================================================
+Accuracy : 0.8861496951780132
+Precision: 0.9708196194910492
+Recall   : 0.4345841830546846
+F1       : 0.6004008961207404
+
+============================================================
+Linear SVM - Top 30
+============================================================
+Accuracy : 0.8876578921312078
+Precision: 0.957815045519885
+Recall   : 0.44895832397516866
+F1       : 0.6113551007425713
+
+============================================================
+Linear SVM - Top 50
+============================================================
+Accuracy : 0.9237785903220788
+Precision: 0.8383774236440493
+Recall   : 0.7590444789823109
+F1       : 0.7967409908104617
+
+============================================================
+Linear SVM - Top 78
+============================================================
+Accuracy : 0.931705022843968
+Precision: 0.8474459602864272
+Recall   : 0.7963453746709669
+F1       : 0.8211013848362744
+
+Results saved.
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\svm_feature_selection.py
+Loading: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: Monday-WorkingHours.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: Wednesday-workingHours.pcap_ISCX.csv
+C:\Users\amrut\Tasks\corrected_exp\svm_feature_selection.py:93: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.dropna(
+
+Training Linear SVM for ranking...
+
+============================================================
+Linear SVM - Top 10
+============================================================
+Accuracy : 0.8868445620040454
+Precision: 0.9868894971906066
+Recall   : 0.43077503571075637
+F1       : 0.5997573453076336
+
+============================================================
+Linear SVM - Top 20
+============================================================
+Accuracy : 0.8861496951780132
+Precision: 0.9708196194910492
+Recall   : 0.4345841830546846
+F1       : 0.6004008961207404
+
+============================================================
+Linear SVM - Top 30
+============================================================
+Accuracy : 0.8876578921312078
+Precision: 0.957815045519885
+Recall   : 0.44895832397516866
+F1       : 0.6113551007425713
+
+============================================================
+Linear SVM - Top 50
+============================================================
+Accuracy : 0.9237785903220788
+Precision: 0.8383774236440493
+Recall   : 0.7590444789823109
+F1       : 0.7967409908104617
+
+============================================================
+Linear SVM - Top 78
+============================================================
+Accuracy : 0.931705022843968
+Precision: 0.8474459602864272
+Recall   : 0.7963453746709669
+F1       : 0.8211013848362744
+
+Results saved.
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\logistic_feature_selection.py
+Loading: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Loading: Friday-WorkingHours-Morning.pcap_ISCX.csv
+Loading: Monday-WorkingHours.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Loading: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Loading: Tuesday-WorkingHours.pcap_ISCX.csv
+Loading: Wednesday-workingHours.pcap_ISCX.csv
+C:\Users\amrut\Tasks\corrected_exp\logistic_feature_selection.py:93: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.dropna(
+
+Training Logistic Regression for ranking...
+
+============================================================
+Logistic Regression - Top 10
+============================================================
+Accuracy : 0.8865987948569246
+Precision: 0.9660725576983876
+Recall   : 0.43922882733961605
+F1       : 0.6038945398625238
+
+============================================================
+Logistic Regression - Top 20
+============================================================
+Accuracy : 0.8935527674441631
+Precision: 0.9580383229668931
+Recall   : 0.48016817744876966
+F1       : 0.6397127468581688
+
+============================================================
+Logistic Regression - Top 30
+============================================================
+Accuracy : 0.8952413115125112
+Precision: 0.9653544996245844
+Recall   : 0.48512725606633667
+F1       : 0.6457437712632064
+
+============================================================
+Logistic Regression - Top 50
+============================================================
+Accuracy : 0.9324405561763582
+Precision: 0.8529369164067554
+Recall   : 0.7935514010295478
+F1       : 0.8221732007893071
+
+============================================================
+Logistic Regression - Top 78
+============================================================
+Accuracy : 0.942334893984186
+Precision: 0.8591535154574248
+Recall   : 0.8456307103520766
+F1       : 0.8523384796486622
+
+Results saved.
+
+
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\featureimp81.py
+Searching for CSV files...
+
+CSV files found: 8
+ - MachineLearningCSV\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+ - MachineLearningCSV\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+ - MachineLearningCSV\Friday-WorkingHours-Morning.pcap_ISCX.csv
+ - MachineLearningCSV\Monday-WorkingHours.pcap_ISCX.csv
+ - MachineLearningCSV\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+ - MachineLearningCSV\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+ - MachineLearningCSV\Tuesday-WorkingHours.pcap_ISCX.csv
+ - MachineLearningCSV\Wednesday-workingHours.pcap_ISCX.csv
+
+Reading CSV headers...
+
+Columns in dataset: 79
+ 1. Destination Port
+ 2. Flow Duration
+ 3. Total Fwd Packets
+ 4. Total Backward Packets
+ 5. Total Length of Fwd Packets
+ 6. Total Length of Bwd Packets
+ 7. Fwd Packet Length Max
+ 8. Fwd Packet Length Min
+ 9. Fwd Packet Length Mean
+10. Fwd Packet Length Std
+11. Bwd Packet Length Max
+12. Bwd Packet Length Min
+13. Bwd Packet Length Mean
+14. Bwd Packet Length Std
+15. Flow Bytes/s
+16. Flow Packets/s
+17. Flow IAT Mean
+18. Flow IAT Std
+19. Flow IAT Max
+20. Flow IAT Min
+21. Fwd IAT Total
+22. Fwd IAT Mean
+23. Fwd IAT Std
+24. Fwd IAT Max
+25. Fwd IAT Min
+26. Bwd IAT Total
+27. Bwd IAT Mean
+28. Bwd IAT Std
+29. Bwd IAT Max
+30. Bwd IAT Min
+31. Fwd PSH Flags
+32. Bwd PSH Flags
+33. Fwd URG Flags
+34. Bwd URG Flags
+35. Fwd Header Length
+36. Bwd Header Length
+37. Fwd Packets/s
+38. Bwd Packets/s
+39. Min Packet Length
+40. Max Packet Length
+41. Packet Length Mean
+42. Packet Length Std
+43. Packet Length Variance
+44. FIN Flag Count
+45. SYN Flag Count
+46. RST Flag Count
+47. PSH Flag Count
+48. ACK Flag Count
+49. URG Flag Count
+50. CWE Flag Count
+51. ECE Flag Count
+52. Down/Up Ratio
+53. Average Packet Size
+54. Avg Fwd Segment Size
+55. Avg Bwd Segment Size
+56. Fwd Header Length.1
+57. Fwd Avg Bytes/Bulk
+58. Fwd Avg Packets/Bulk
+59. Fwd Avg Bulk Rate
+60. Bwd Avg Bytes/Bulk
+61. Bwd Avg Packets/Bulk
+62. Bwd Avg Bulk Rate
+63. Subflow Fwd Packets
+64. Subflow Fwd Bytes
+65. Subflow Bwd Packets
+66. Subflow Bwd Bytes
+67. Init_Win_bytes_forward
+68. Init_Win_bytes_backward
+69. act_data_pkt_fwd
+70. min_seg_size_forward
+71. Active Mean
+72. Active Std
+73. Active Max
+74. Active Min
+75. Idle Mean
+76. Idle Std
+77. Idle Max
+78. Idle Min
+79. Label
+
+Candidate features: 78
+
+Checking which features are numerical...
+
+Numerical features found: 78
+
+========================================
+LOADING DATA
+========================================
+
+Loading: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Original rows: 225745
+Rows used: 20000
+
+Loading: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Original rows: 286467
+Rows used: 20000
+
+Loading: Friday-WorkingHours-Morning.pcap_ISCX.csv
+Original rows: 191033
+Rows used: 20000
+
+Loading: Monday-WorkingHours.pcap_ISCX.csv
+Original rows: 529918
+Rows used: 20000
+
+Loading: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Original rows: 288602
+Rows used: 20000
+
+Loading: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Original rows: 170366
+Rows used: 20000
+
+Loading: Tuesday-WorkingHours.pcap_ISCX.csv
+Original rows: 445909
+Rows used: 20000
+
+Loading: Wednesday-workingHours.pcap_ISCX.csv
+Original rows: 692703
+Rows used: 20000
+
+Combining files...
+
+========================================
+DATASET READY
+========================================
+Total rows: 160000
+Total columns: 79
+Numerical features used: 78
+
+Cleaning data...
+
+Rows remaining: 159855
+Normal traffic: 128951
+Malicious traffic: 30904
+
+X shape: (159855, 78)
+y shape: (159855,)
+
+Creating 80/20 train-test split...
+Training rows: 127884
+Testing rows: 31971
+
+========================================
+TRAINING RANDOM FOREST
+========================================
+
+Training complete.
+
+Calculating feature importance...
+
+========================================
+FEATURE IMPORTANCE RANKING
+========================================
+ Rank                     Feature   Importance
+    1      Packet Length Variance 6.153715e-02
+    2        Avg Bwd Segment Size 6.085527e-02
+    3           Max Packet Length 5.932213e-02
+    4         Average Packet Size 5.023965e-02
+    5           Packet Length Std 4.756544e-02
+    6       Bwd Packet Length Max 4.416498e-02
+    7            Destination Port 4.237823e-02
+    8           Subflow Fwd Bytes 4.195449e-02
+    9       Bwd Packet Length Std 3.920175e-02
+   10      Init_Win_bytes_forward 2.896136e-02
+   11      Bwd Packet Length Mean 2.785444e-02
+   12      Fwd Packet Length Mean 2.754238e-02
+   13       Fwd Packet Length Max 2.630237e-02
+   14 Total Length of Bwd Packets 2.441158e-02
+   15 Total Length of Fwd Packets 2.194469e-02
+   16          Packet Length Mean 2.119848e-02
+   17        Avg Fwd Segment Size 2.000893e-02
+   18           Bwd Header Length 1.982873e-02
+   19           Subflow Bwd Bytes 1.921818e-02
+   20         Fwd Header Length.1 1.879010e-02
+   21         Subflow Fwd Packets 1.870777e-02
+   22           Fwd Header Length 1.808192e-02
+   23            act_data_pkt_fwd 1.732800e-02
+   24           Total Fwd Packets 1.661688e-02
+   25              PSH Flag Count 1.570794e-02
+   26     Init_Win_bytes_backward 1.327748e-02
+   27                Flow Bytes/s 1.233257e-02
+   28               Bwd Packets/s 1.131941e-02
+   29              URG Flag Count 1.102762e-02
+   30                 Fwd IAT Min 1.077793e-02
+   31        min_seg_size_forward 9.765686e-03
+   32              Flow Packets/s 9.527152e-03
+   33                 Fwd IAT Std 9.074461e-03
+   34                 Fwd IAT Max 8.559762e-03
+   35               Fwd IAT Total 7.905427e-03
+   36               Flow Duration 7.855402e-03
+   37                Fwd IAT Mean 7.388180e-03
+   38                Flow IAT Max 7.150127e-03
+   39               Flow IAT Mean 6.464618e-03
+   40              ACK Flag Count 6.462456e-03
+   41         Subflow Bwd Packets 6.040981e-03
+   42           Min Packet Length 5.813941e-03
+   43      Total Backward Packets 5.408557e-03
+   44       Bwd Packet Length Min 5.172031e-03
+   45               Fwd Packets/s 5.045385e-03
+   46               Bwd IAT Total 4.922381e-03
+   47       Fwd Packet Length Std 4.569357e-03
+   48                Flow IAT Std 4.377581e-03
+   49                 Bwd IAT Max 4.317523e-03
+   50                Flow IAT Min 4.199461e-03
+   51                Bwd IAT Mean 3.459016e-03
+   52               Down/Up Ratio 3.046947e-03
+   53                    Idle Min 2.366620e-03
+   54                   Idle Mean 2.030518e-03
+   55                 Bwd IAT Min 1.750873e-03
+   56                    Idle Max 1.559520e-03
+   57              FIN Flag Count 1.236929e-03
+   58                  Active Max 1.127399e-03
+   59                  Active Min 1.009775e-03
+   60                 Bwd IAT Std 1.002336e-03
+   61       Fwd Packet Length Min 9.123207e-04
+   62                 Active Mean 8.614227e-04
+   63               Fwd PSH Flags 4.055827e-04
+   64              SYN Flag Count 3.100068e-04
+   65                  Active Std 3.059833e-04
+   66                    Idle Std 1.161234e-04
+   67              CWE Flag Count 1.095001e-05
+   68               Fwd URG Flags 7.525513e-06
+   69              RST Flag Count 1.444347e-06
+   70              ECE Flag Count 3.994860e-07
+   71               Bwd URG Flags 0.000000e+00
+   72               Bwd PSH Flags 0.000000e+00
+   73           Bwd Avg Bulk Rate 0.000000e+00
+   74        Bwd Avg Packets/Bulk 0.000000e+00
+   75        Fwd Avg Packets/Bulk 0.000000e+00
+   76          Fwd Avg Bytes/Bulk 0.000000e+00
+   77          Bwd Avg Bytes/Bulk 0.000000e+00
+   78           Fwd Avg Bulk Rate 0.000000e+00
+
+========================================
+EXPERIMENT COMPLETE
+========================================
+
+Feature ranking saved as:
+feature_importance_ranking.csv
+
+You can open this CSV to see the ranking.
+PS C:\Users\amrut\Tasks\corrected_exp> python3 .\test_feature_subsets.py
+Number of ranked features: 78
+
+Files found: 8
+ - Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+ - Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+ - Friday-WorkingHours-Morning.pcap_ISCX.csv
+ - Monday-WorkingHours.pcap_ISCX.csv
+ - Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+ - Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+ - Tuesday-WorkingHours.pcap_ISCX.csv
+ - Wednesday-workingHours.pcap_ISCX.csv
+
+Features available: 78
+
+Loading: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+Rows loaded: 225745
+Loading: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+Rows loaded: 286467
+Loading: Friday-WorkingHours-Morning.pcap_ISCX.csv
+Rows loaded: 191033
+Loading: Monday-WorkingHours.pcap_ISCX.csv
+Rows loaded: 529918
+Loading: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+Rows loaded: 288602
+Loading: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+Rows loaded: 170366
+Loading: Tuesday-WorkingHours.pcap_ISCX.csv
+Rows loaded: 445909
+Loading: Wednesday-workingHours.pcap_ISCX.csv
+Rows loaded: 692703
+
+Combining datasets...
+Total rows: 2830743
+Total columns: 79
+
+Cleaning data...
+C:\Users\amrut\Tasks\corrected_exp\test_feature_subsets.py:133: Pandas4Warning: The inplace keyword in DataFrame.dropna is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.dropna(
+Rows after cleaning: 2827876
+
+Final dataset:
+X shape: (2827876, 78)
+y shape: (2827876,)
+
+Training samples: 2262300
+Testing samples: 565576
+
+============================================================
+Testing TOP 8 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+
+Accuracy : 0.9777235950606108
+Precision: 0.9050354516806722
+Recall   : 0.9907735982966643
+F1 Score : 0.945965767025351
+
+============================================================
+Testing TOP 10 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+
+Accuracy : 0.9960977834985926
+Precision: 0.9937994460234988
+Recall   : 0.9863265984493895
+F1 Score : 0.9900489212525644
+
+============================================================
+Testing TOP 20 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+   Bwd Packet Length Mean
+   Fwd Packet Length Mean
+   Fwd Packet Length Max
+   Total Length of Bwd Packets
+   Total Length of Fwd Packets
+   Packet Length Mean
+   Avg Fwd Segment Size
+   Bwd Header Length
+   Subflow Bwd Bytes
+   Fwd Header Length.1
+
+Accuracy : 0.9982371953548241
+Precision: 0.9965430942907042
+Recall   : 0.9944929072598395
+F1 Score : 0.9955169452275926
+
+============================================================
+Testing TOP 30 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+   Bwd Packet Length Mean
+   Fwd Packet Length Mean
+   Fwd Packet Length Max
+   Total Length of Bwd Packets
+   Total Length of Fwd Packets
+   Packet Length Mean
+   Avg Fwd Segment Size
+   Bwd Header Length
+   Subflow Bwd Bytes
+   Fwd Header Length.1
+   Subflow Fwd Packets
+   Fwd Header Length
+   act_data_pkt_fwd
+   Total Fwd Packets
+   PSH Flag Count
+   Init_Win_bytes_backward
+   Flow Bytes/s
+   Bwd Packets/s
+   URG Flag Count
+   Fwd IAT Min
+
+Accuracy : 0.9990063227576842
+Precision: 0.9971450374826054
+Recall   : 0.9978079435096262
+F1 Score : 0.9974763803570788
+
+============================================================
+Testing TOP 40 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+   Bwd Packet Length Mean
+   Fwd Packet Length Mean
+   Fwd Packet Length Max
+   Total Length of Bwd Packets
+   Total Length of Fwd Packets
+   Packet Length Mean
+   Avg Fwd Segment Size
+   Bwd Header Length
+   Subflow Bwd Bytes
+   Fwd Header Length.1
+   Subflow Fwd Packets
+   Fwd Header Length
+   act_data_pkt_fwd
+   Total Fwd Packets
+   PSH Flag Count
+   Init_Win_bytes_backward
+   Flow Bytes/s
+   Bwd Packets/s
+   URG Flag Count
+   Fwd IAT Min
+   min_seg_size_forward
+   Flow Packets/s
+   Fwd IAT Std
+   Fwd IAT Max
+   Fwd IAT Total
+   Flow Duration
+   Fwd IAT Mean
+   Flow IAT Max
+   Flow IAT Mean
+   ACK Flag Count
+
+Accuracy : 0.998944438943661
+Precision: 0.9971441400987876
+Recall   : 0.9974935091769906
+F1 Score : 0.9973187940411657
+
+============================================================
+Testing TOP 50 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+   Bwd Packet Length Mean
+   Fwd Packet Length Mean
+   Fwd Packet Length Max
+   Total Length of Bwd Packets
+   Total Length of Fwd Packets
+   Packet Length Mean
+   Avg Fwd Segment Size
+   Bwd Header Length
+   Subflow Bwd Bytes
+   Fwd Header Length.1
+   Subflow Fwd Packets
+   Fwd Header Length
+   act_data_pkt_fwd
+   Total Fwd Packets
+   PSH Flag Count
+   Init_Win_bytes_backward
+   Flow Bytes/s
+   Bwd Packets/s
+   URG Flag Count
+   Fwd IAT Min
+   min_seg_size_forward
+   Flow Packets/s
+   Fwd IAT Std
+   Fwd IAT Max
+   Fwd IAT Total
+   Flow Duration
+   Fwd IAT Mean
+   Flow IAT Max
+   Flow IAT Mean
+   ACK Flag Count
+   Subflow Bwd Packets
+   Min Packet Length
+   Total Backward Packets
+   Bwd Packet Length Min
+   Fwd Packets/s
+   Bwd IAT Total
+   Fwd Packet Length Std
+   Flow IAT Std
+   Bwd IAT Max
+   Flow IAT Min
+
+Accuracy : 0.9989320621808563
+Precision: 0.9971707518614656
+Recall   : 0.9974036707962376
+F1 Score : 0.997287197729151
+
+============================================================
+Testing TOP 60 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+   Bwd Packet Length Mean
+   Fwd Packet Length Mean
+   Fwd Packet Length Max
+   Total Length of Bwd Packets
+   Total Length of Fwd Packets
+   Packet Length Mean
+   Avg Fwd Segment Size
+   Bwd Header Length
+   Subflow Bwd Bytes
+   Fwd Header Length.1
+   Subflow Fwd Packets
+   Fwd Header Length
+   act_data_pkt_fwd
+   Total Fwd Packets
+   PSH Flag Count
+   Init_Win_bytes_backward
+   Flow Bytes/s
+   Bwd Packets/s
+   URG Flag Count
+   Fwd IAT Min
+   min_seg_size_forward
+   Flow Packets/s
+   Fwd IAT Std
+   Fwd IAT Max
+   Fwd IAT Total
+   Flow Duration
+   Fwd IAT Mean
+   Flow IAT Max
+   Flow IAT Mean
+   ACK Flag Count
+   Subflow Bwd Packets
+   Min Packet Length
+   Total Backward Packets
+   Bwd Packet Length Min
+   Fwd Packets/s
+   Bwd IAT Total
+   Fwd Packet Length Std
+   Flow IAT Std
+   Bwd IAT Max
+   Flow IAT Min
+   Bwd IAT Mean
+   Down/Up Ratio
+   Idle Min
+   Idle Mean
+   Bwd IAT Min
+   Idle Max
+   FIN Flag Count
+   Active Max
+   Active Min
+   Bwd IAT Std
+
+Accuracy : 0.9989373665077727
+Precision: 0.9972512171897738
+Recall   : 0.9973497677677857
+F1 Score : 0.9973004900441533
+
+============================================================
+Testing TOP 70 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+   Bwd Packet Length Mean
+   Fwd Packet Length Mean
+   Fwd Packet Length Max
+   Total Length of Bwd Packets
+   Total Length of Fwd Packets
+   Packet Length Mean
+   Avg Fwd Segment Size
+   Bwd Header Length
+   Subflow Bwd Bytes
+   Fwd Header Length.1
+   Subflow Fwd Packets
+   Fwd Header Length
+   act_data_pkt_fwd
+   Total Fwd Packets
+   PSH Flag Count
+   Init_Win_bytes_backward
+   Flow Bytes/s
+   Bwd Packets/s
+   URG Flag Count
+   Fwd IAT Min
+   min_seg_size_forward
+   Flow Packets/s
+   Fwd IAT Std
+   Fwd IAT Max
+   Fwd IAT Total
+   Flow Duration
+   Fwd IAT Mean
+   Flow IAT Max
+   Flow IAT Mean
+   ACK Flag Count
+   Subflow Bwd Packets
+   Min Packet Length
+   Total Backward Packets
+   Bwd Packet Length Min
+   Fwd Packets/s
+   Bwd IAT Total
+   Fwd Packet Length Std
+   Flow IAT Std
+   Bwd IAT Max
+   Flow IAT Min
+   Bwd IAT Mean
+   Down/Up Ratio
+   Idle Min
+   Idle Mean
+   Bwd IAT Min
+   Idle Max
+   FIN Flag Count
+   Active Max
+   Active Min
+   Bwd IAT Std
+   Fwd Packet Length Min
+   Active Mean
+   Fwd PSH Flags
+   SYN Flag Count
+   Active Std
+   Idle Std
+   CWE Flag Count
+   Fwd URG Flags
+   RST Flag Count
+   ECE Flag Count
+
+Accuracy : 0.9989338302898284
+Precision: 0.9972333009952931
+Recall   : 0.9973497677677857
+F1 Score : 0.9972915309812024
+
+============================================================
+Testing TOP 78 features
+============================================================
+Features used:
+   Packet Length Variance
+   Avg Bwd Segment Size
+   Max Packet Length
+   Average Packet Size
+   Packet Length Std
+   Bwd Packet Length Max
+   Destination Port
+   Subflow Fwd Bytes
+   Bwd Packet Length Std
+   Init_Win_bytes_forward
+   Bwd Packet Length Mean
+   Fwd Packet Length Mean
+   Fwd Packet Length Max
+   Total Length of Bwd Packets
+   Total Length of Fwd Packets
+   Packet Length Mean
+   Avg Fwd Segment Size
+   Bwd Header Length
+   Subflow Bwd Bytes
+   Fwd Header Length.1
+   Subflow Fwd Packets
+   Fwd Header Length
+   act_data_pkt_fwd
+   Total Fwd Packets
+   PSH Flag Count
+   Init_Win_bytes_backward
+   Flow Bytes/s
+   Bwd Packets/s
+   URG Flag Count
+   Fwd IAT Min
+   min_seg_size_forward
+   Flow Packets/s
+   Fwd IAT Std
+   Fwd IAT Max
+   Fwd IAT Total
+   Flow Duration
+   Fwd IAT Mean
+   Flow IAT Max
+   Flow IAT Mean
+   ACK Flag Count
+   Subflow Bwd Packets
+   Min Packet Length
+   Total Backward Packets
+   Bwd Packet Length Min
+   Fwd Packets/s
+   Bwd IAT Total
+   Fwd Packet Length Std
+   Flow IAT Std
+   Bwd IAT Max
+   Flow IAT Min
+   Bwd IAT Mean
+   Down/Up Ratio
+   Idle Min
+   Idle Mean
+   Bwd IAT Min
+   Idle Max
+   FIN Flag Count
+   Active Max
+   Active Min
+   Bwd IAT Std
+   Fwd Packet Length Min
+   Active Mean
+   Fwd PSH Flags
+   SYN Flag Count
+   Active Std
+   Idle Std
+   CWE Flag Count
+   Fwd URG Flags
+   RST Flag Count
+   ECE Flag Count
+   Bwd URG Flags
+   Bwd PSH Flags
+   Bwd Avg Bulk Rate
+   Bwd Avg Packets/Bulk
+   Fwd Avg Packets/Bulk
+   Fwd Avg Bytes/Bulk
+   Bwd Avg Bytes/Bulk
+   Fwd Avg Bulk Rate
+
+Accuracy : 0.9989126129821633
+Precision: 0.9972240688502794
+Recall   : 0.9972509455489574
+F1 Score : 0.9972375070185289
+
+
+RESULT SUMMARY
+======================================================================
+ Top_K  Accuracy  Precision   Recall       F1
+     8  0.977724   0.905035 0.990774 0.945966
+    10  0.996098   0.993799 0.986327 0.990049
+    20  0.998237   0.996543 0.994493 0.995517
+    30  0.999006   0.997145 0.997808 0.997476
+    40  0.998944   0.997144 0.997494 0.997319
+    50  0.998932   0.997171 0.997404 0.997287
+    60  0.998937   0.997251 0.997350 0.997300
+    70  0.998934   0.997233 0.997350 0.997292
+    78  0.998913   0.997224 0.997251 0.997238
+
+======================================================================
+BEST RESULT
+======================================================================
+Best number of features: 30
+Accuracy : 0.9990063227576842
+Precision: 0.9971450374826054
+Recall   : 0.9978079435096262
+F1 Score : 0.9974763803570788
+
+Best feature set:
+1 . Packet Length Variance
+2 . Avg Bwd Segment Size
+3 . Max Packet Length
+4 . Average Packet Size
+5 . Packet Length Std
+6 . Bwd Packet Length Max
+7 . Destination Port
+8 . Subflow Fwd Bytes
+9 . Bwd Packet Length Std
+10 . Init_Win_bytes_forward
+11 . Bwd Packet Length Mean
+12 . Fwd Packet Length Mean
+13 . Fwd Packet Length Max
+14 . Total Length of Bwd Packets
+15 . Total Length of Fwd Packets
+16 . Packet Length Mean
+17 . Avg Fwd Segment Size
+18 . Bwd Header Length
+19 . Subflow Bwd Bytes
+20 . Fwd Header Length.1
+21 . Subflow Fwd Packets
+22 . Fwd Header Length
+23 . act_data_pkt_fwd
+24 . Total Fwd Packets
+25 . PSH Flag Count
+26 . Init_Win_bytes_backward
+27 . Flow Bytes/s
+28 . Bwd Packets/s
+29 . URG Flag Count
+30 . Fwd IAT Min
+
+
+
+
+

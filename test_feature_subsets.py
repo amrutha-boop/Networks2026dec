@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 import glob
 import os
 
@@ -9,548 +8,271 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 
 
 # ============================================================
-# SETTINGS
+# 1. SETTINGS
 # ============================================================
 
-SAMPLES_PER_FILE = 20000
+DATA_FOLDER = "MachineLearningCSV"
+RANKING_FILE = "feature_importance_ranking.csv"
 
-N_ESTIMATORS = 100
+TOP_K_VALUES = [8, 10, 20, 30, 40, 50, 60, 70, 78]
 
 RANDOM_STATE = 42
-
-# Feature subset sizes we want to test
-TOP_K_VALUES = [10, 20, 30, 40, 50, 60, 70, 78]
+N_ESTIMATORS = 100
 
 
 # ============================================================
-# 1. LOAD FEATURE IMPORTANCE RANKING
+# 2. READ FEATURE IMPORTANCE RANKING
 # ============================================================
 
-ranking_file = "feature_importance_ranking.csv"
+ranking = pd.read_csv(RANKING_FILE)
 
-if not os.path.exists(ranking_file):
+ranking = ranking.sort_values("Rank")
 
-    print("ERROR:")
-    print("feature_importance_ranking.csv was not found.")
+ranked_features = ranking["Feature"].tolist()
 
-    print("\nMake sure it is in the same folder as this script.")
-
-    exit()
-
-
-importance = pd.read_csv(ranking_file)
-
-importance = importance.sort_values(
-    by="Rank"
-)
-
-ranked_features = importance["Feature"].tolist()
-
-print("Feature ranking loaded.")
-
-print(
-    "Number of ranked features:",
-    len(ranked_features)
-)
-
-print("\nTop 10 features:")
-
-for i, feature in enumerate(
-    ranked_features[:10],
-    start=1
-):
-
-    print(i, feature)
+print("Number of ranked features:", len(ranked_features))
+print()
 
 
 # ============================================================
-# 2. FIND CSV FILES
+# 3. FIND ALL CSV FILES
 # ============================================================
 
-print("\nSearching for CSV files...")
+files = sorted(glob.glob(os.path.join(DATA_FOLDER, "*.csv")))
 
-files = glob.glob(
-    os.path.join(
-        "MachineLearningCSV",
-        "*.csv"
-    )
-)
+print("Files found:", len(files))
 
-if len(files) == 0:
+for f in files:
+    print(" -", os.path.basename(f))
 
-    print("\nERROR: No CSV files found.")
-
-    exit()
-
-
-print(
-    "\nCSV files found:",
-    len(files)
-)
-
-for file in files:
-
-    print(
-        " -",
-        os.path.basename(file)
-    )
+print()
 
 
 # ============================================================
-# 3. DETERMINE AVAILABLE COLUMNS
+# 4. CHECK WHICH FEATURES EXIST IN THE CSV FILES
 # ============================================================
 
-print("\nChecking CSV columns...")
+first_file = files[0]
 
-header = pd.read_csv(
-    files[0],
-    nrows=0
-)
-
+header = pd.read_csv(first_file, nrows=0)
 header.columns = header.columns.str.strip()
 
-available_columns = set(
-    header.columns
-)
+available_columns = set(header.columns)
 
-
-# Check that the ranking features exist
-missing_features = [
-    feature
-    for feature in ranked_features
-    if feature not in available_columns
-]
-
-
-if len(missing_features) > 0:
-
-    print(
-        "\nWARNING: Some ranked features are missing:"
-    )
-
-    for feature in missing_features:
-
-        print(
-            " -",
-            feature
-        )
-
-
-# Keep only features that actually exist
 ranked_features = [
     feature
     for feature in ranked_features
     if feature in available_columns
 ]
 
-
-print(
-    "\nUsable ranked features:",
-    len(ranked_features)
-)
+print("Features available:", len(ranked_features))
+print()
 
 
 # ============================================================
-# 4. LOAD DATA
+# 5. LOAD THE FULL DATASET
 # ============================================================
-
-print("\n========================================")
-print("LOADING DATA")
-print("========================================")
-
 
 columns_to_load = ranked_features + ["Label"]
 
 dataframes = []
 
-
 for file in files:
 
-    print(
-        "\nLoading:",
-        os.path.basename(file)
-    )
+    print("Loading:", os.path.basename(file))
 
-    # --------------------------------------------------------
-    # Read only the features we need
-    # --------------------------------------------------------
-
-    data = pd.read_csv(
+    df = pd.read_csv(
         file,
-        usecols=lambda col:
-            col.strip() in columns_to_load
+        usecols=lambda col: col.strip() in columns_to_load
     )
 
-    data.columns = data.columns.str.strip()
+    df.columns = df.columns.str.strip()
 
-    print(
-        "Original rows:",
-        len(data)
-    )
+    dataframes.append(df)
 
-
-    # --------------------------------------------------------
-    # Limit rows to avoid RAM problems
-    # --------------------------------------------------------
-
-    if len(data) > SAMPLES_PER_FILE:
-
-        data = data.sample(
-            n=SAMPLES_PER_FILE,
-            random_state=RANDOM_STATE
-        )
-
-
-    print(
-        "Rows used:",
-        len(data)
-    )
-
-
-    dataframes.append(data)
+    print("Rows loaded:", len(df))
 
 
 # ============================================================
-# 5. COMBINE DATA
+# 6. COMBINE ALL FILES
 # ============================================================
 
-print("\nCombining files...")
+print("\nCombining datasets...")
 
-df = pd.concat(
-    dataframes,
-    ignore_index=True
-)
+df = pd.concat(dataframes, ignore_index=True)
 
-
-print(
-    "\nTotal rows:",
-    len(df)
-)
+print("Total rows:", len(df))
+print("Total columns:", len(df.columns))
 
 
 # ============================================================
-# 6. CLEAN DATA
+# 7. CLEAN DATA
 # ============================================================
 
 print("\nCleaning data...")
 
+# Replace infinity values
+df.replace([float("inf"), float("-inf")], pd.NA, inplace=True)
 
-# Replace infinity
-df = df.replace(
-    [np.inf, -np.inf],
-    np.nan
-)
-
-
-# Convert features to numbers
+# Convert features to numeric
 for feature in ranked_features:
-
     df[feature] = pd.to_numeric(
         df[feature],
         errors="coerce"
     )
 
-
-# Convert Label
-df["Label"] = df["Label"].astype(str).str.strip()
-
-
-# BENIGN = 0
-# Everything else = 1
-
-df["Label"] = df["Label"].apply(
-    lambda x:
-        0 if x.upper() == "BENIGN"
-        else 1
+# Convert labels
+df["Label"] = (
+    df["Label"]
+    .astype(str)
+    .str.strip()
+    .apply(lambda x: 0 if x == "BENIGN" else 1)
 )
 
-
-# Remove invalid rows
-df = df.dropna(
-    subset=ranked_features
+# Remove rows containing missing feature values
+df.dropna(
+    subset=ranked_features,
+    inplace=True
 )
 
-
-print(
-    "Rows after cleaning:",
-    len(df)
-)
+print("Rows after cleaning:", len(df))
 
 
 # ============================================================
-# 7. CREATE TRAIN / TEST SPLIT ONCE
+# 8. CREATE X AND y
 # ============================================================
 
-print("\nCreating 80/20 train-test split...")
-
-
-X_all = df[ranked_features]
-
+X = df[ranked_features]
 y = df["Label"]
 
+print("\nFinal dataset:")
+print("X shape:", X.shape)
+print("y shape:", y.shape)
+
+
+# ============================================================
+# 9. ONE FIXED TRAIN/TEST SPLIT
+# ============================================================
 
 X_train, X_test, y_train, y_test = train_test_split(
-
-    X_all,
-
+    X,
     y,
-
     test_size=0.20,
-
     random_state=RANDOM_STATE,
-
     stratify=y
 )
 
-
-print(
-    "Training rows:",
-    len(X_train)
-)
-
-print(
-    "Testing rows:",
-    len(X_test)
-)
+print("\nTraining samples:", len(X_train))
+print("Testing samples:", len(X_test))
 
 
 # ============================================================
-# 8. TEST DIFFERENT TOP-K FEATURE SETS
+# 10. TEST DIFFERENT TOP-K FEATURE SETS
 # ============================================================
 
 results = []
 
-
-print("\n========================================")
-print("FEATURE SUBSET EXPERIMENT")
-print("========================================")
-
-
 for k in TOP_K_VALUES:
 
-
-    # --------------------------------------------------------
-    # Select the first k features from the ranking
-    # --------------------------------------------------------
+    print("\n" + "=" * 60)
+    print("Testing TOP", k, "features")
+    print("=" * 60)
 
     selected_features = ranked_features[:k]
 
+    print("Features used:")
+    for feature in selected_features:
+        print("  ", feature)
 
-    print(
-        f"\nTesting Top {k} features..."
-    )
+    # Select only these features
+    X_train_k = X_train[selected_features]
+    X_test_k = X_test[selected_features]
 
-
-    # --------------------------------------------------------
-    # Create subset
-    # --------------------------------------------------------
-
-    X_train_k = X_train[
-        selected_features
-    ]
-
-    X_test_k = X_test[
-        selected_features
-    ]
-
-
-    # --------------------------------------------------------
     # Train Random Forest
-    # --------------------------------------------------------
-
     model = RandomForestClassifier(
-
         n_estimators=N_ESTIMATORS,
-
         random_state=RANDOM_STATE,
-
         n_jobs=-1
     )
 
+    model.fit(X_train_k, y_train)
 
-    model.fit(
-        X_train_k,
-        y_train
-    )
-
-
-    # --------------------------------------------------------
     # Predict
-    # --------------------------------------------------------
+    y_pred = model.predict(X_test_k)
 
-    predictions = model.predict(
-        X_test_k
-    )
-
-
-    # --------------------------------------------------------
     # Metrics
-    # --------------------------------------------------------
-
-    accuracy = accuracy_score(
-        y_test,
-        predictions
-    )
-
-
+    accuracy = accuracy_score(y_test, y_pred)
     precision = precision_score(
         y_test,
-        predictions,
+        y_pred,
         zero_division=0
     )
-
-
     recall = recall_score(
         y_test,
-        predictions,
+        y_pred,
         zero_division=0
     )
-
-
     f1 = f1_score(
         y_test,
-        predictions,
+        y_pred,
         zero_division=0
     )
 
-
-    # --------------------------------------------------------
-    # Store results
-    # --------------------------------------------------------
+    print("\nAccuracy :", accuracy)
+    print("Precision:", precision)
+    print("Recall   :", recall)
+    print("F1 Score :", f1)
 
     results.append({
-
-        "Number_of_Features": k,
-
+        "Top_K": k,
         "Accuracy": accuracy,
-
         "Precision": precision,
-
         "Recall": recall,
-
         "F1": f1
-
     })
 
 
-    print(
-        f"Top {k}: "
-        f"Accuracy = {accuracy * 100:.2f}% | "
-        f"F1 = {f1:.4f}"
-    )
-
-
 # ============================================================
-# 9. CREATE RESULTS TABLE
+# 11. SAVE RESULTS
 # ============================================================
 
-results_df = pd.DataFrame(
-    results
-)
-
-
-# ============================================================
-# 10. SAVE RESULTS
-# ============================================================
-
-results_file = (
-    "feature_subset_results.csv"
-)
-
+results_df = pd.DataFrame(results)
 
 results_df.to_csv(
-    results_file,
+    "feature_subset_results_full.csv",
     index=False
 )
 
+print("\n\nRESULT SUMMARY")
+print("=" * 70)
+
+print(results_df.to_string(index=False))
+
 
 # ============================================================
-# 11. FIND BEST RESULT
+# 12. FIND BEST RESULT
 # ============================================================
 
-best_row = results_df.loc[
+best = results_df.loc[
     results_df["Accuracy"].idxmax()
 ]
 
+best_k = int(best["Top_K"])
 
-# ============================================================
-# 12. DISPLAY FINAL RESULTS
-# ============================================================
+print("\n" + "=" * 70)
+print("BEST RESULT")
+print("=" * 70)
 
-print("\n========================================")
-print("FINAL RESULTS")
-print("========================================")
+print("Best number of features:", best_k)
+print("Accuracy :", best["Accuracy"])
+print("Precision:", best["Precision"])
+print("Recall   :", best["Recall"])
+print("F1 Score :", best["F1"])
 
-
-print(
-    results_df.to_string(
-        index=False
-    )
-)
-
-
-print("\n========================================")
-print("BEST FEATURE SET")
-print("========================================")
-
-
-print(
-    f"Number of features: "
-    f"{int(best_row['Number_of_Features'])}"
-)
-
-
-print(
-    f"Accuracy: "
-    f"{best_row['Accuracy'] * 100:.2f}%"
-)
-
-
-print(
-    f"Precision: "
-    f"{best_row['Precision'] * 100:.2f}%"
-)
-
-
-print(
-    f"Recall: "
-    f"{best_row['Recall'] * 100:.2f}%"
-)
-
-
-print(
-    f"F1: "
-    f"{best_row['F1']:.4f}"
-)
-
-
-# ============================================================
-# 13. PRINT THE BEST FEATURES
-# ============================================================
-
-best_k = int(
-    best_row["Number_of_Features"]
-)
-
-
-best_features = ranked_features[
-    :best_k
-]
-
-
-print("\nBest feature subset:")
+print("\nBest feature set:")
 
 for i, feature in enumerate(
-    best_features,
+    ranked_features[:best_k],
     start=1
 ):
-
-    print(
-        f"{i}. {feature}"
-    )
-
-
-print(
-    "\nResults saved to:",
-    results_file
-)
+    print(i, ".", feature)

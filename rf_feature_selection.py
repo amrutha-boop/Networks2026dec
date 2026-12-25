@@ -27,9 +27,9 @@ RANDOM_STATE = 42
 # LOAD ALL CSV FILES
 # ============================================================
 
-files = glob.glob(
+files = sorted(glob.glob(
     os.path.join(DATA_FOLDER, "*.csv")
-)
+))
 
 print("Files found:", len(files))
 
